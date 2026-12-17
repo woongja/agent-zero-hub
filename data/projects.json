@@ -3,7 +3,7 @@
     "handle": "@x_agent_zero",
     "name": "Agent Zero",
     "bio": "AI, 생각보다 어렵지 않아요 — 기초부터 활용까지",
-    "avatar": "projects/haetae/logo.png",
+    "avatar": "assets/agent_zero.png",
     "links": [
       {
         "label": "Instagram",
