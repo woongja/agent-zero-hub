@@ -379,3 +379,32 @@ body[data-page="detail"] .wrap { max-width: 980px; }
   .step-body { padding: 20px 22px 22px; }
   .step-body h2 { font-size: 24px; }
 }
+
+/* ---------- home v4: grouped links, wide featured, small squares ---------- */
+.link-groups { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 18px; margin-top: 6px; }
+.lg { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.lg-head { display: flex; flex-direction: column; align-items: center; gap: 1px; }
+.lg-label { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; color: var(--cyan); }
+.lg-note { font-size: 11.5px; color: var(--muted); }
+.lg .quick { margin-top: 0; flex-wrap: nowrap; }
+.featured.wide .body .step-cta { margin-top: 14px; padding-top: 0; }
+.squares { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.sq { aspect-ratio: 1; padding: 14px; display: flex; flex-direction: column; gap: 6px; overflow: hidden; }
+.sq .icon { width: 40px; height: 40px; border-radius: 11px; overflow: hidden; background: linear-gradient(135deg, rgba(94,230,255,.25), rgba(167,139,250,.25)); }
+.sq .icon img { width: 100%; height: 100%; object-fit: cover; }
+.sq h3 { margin: auto 0 0; font-size: 15px; }
+.sq p { margin: 0; font-size: 12.5px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.sq.placeholder { border-style: dashed; opacity: .6; }
+.sq.placeholder .icon { background: var(--surface-2); }
+
+@media (min-width: 560px) { .squares { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 960px) {
+  .hp { align-items: center; }
+  .link-groups { margin-top: 0; justify-content: flex-end; gap: 22px; }
+  .lg, .lg-head { align-items: flex-start; }
+  .featured.wide { display: grid; grid-template-columns: 1.45fr 1fr; }
+  .featured.wide .thumb { aspect-ratio: 16 / 9; }
+  .featured.wide .body { padding: 28px 30px; display: flex; flex-direction: column; justify-content: center; }
+  .featured.wide h2 { font-size: 28px; }
+  .squares { grid-template-columns: repeat(6, 1fr); gap: 14px; }
+}

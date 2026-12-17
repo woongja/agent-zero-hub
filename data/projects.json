@@ -8,17 +8,32 @@
       {
         "label": "Instagram",
         "url": "https://www.instagram.com/x_agent_zero/",
-        "icon": "instagram"
+        "icon": "instagram",
+        "group": "basics"
       },
       {
         "label": "YouTube",
         "url": "https://www.youtube.com/@x_agent_zero/shorts",
-        "icon": "youtube"
+        "icon": "youtube",
+        "group": "basics"
       },
       {
         "label": "GitHub",
         "url": "https://github.com/woongja",
-        "icon": "github"
+        "icon": "github",
+        "group": "projects"
+      }
+    ],
+    "groups": [
+      {
+        "id": "basics",
+        "label": "AI 기초",
+        "note": "1분 AI 기초 · EP.22 배치 정규화까지"
+      },
+      {
+        "id": "projects",
+        "label": "프로젝트",
+        "note": "직접 만든 AI 코드"
       }
     ]
   },

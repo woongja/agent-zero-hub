@@ -22,11 +22,12 @@ function detailHref(p) {
 
 /* ---------- home ---------- */
 async function renderHome() {
-  const { profile, projects, series } = await loadData();
+  const { profile, projects } = await loadData();
   const root = document.getElementById("app");
   const featured = projects.find((p) => p.featured);
-  // newest first: list order in projects.json; placeholders always last
-  const rest = [...projects.filter((p) => !p.placeholder), ...projects.filter((p) => p.placeholder)];
+  // newest first: list order in projects.json; featured shown big, placeholders last
+  const others = [...projects.filter((p) => !p.placeholder && p !== featured), ...projects.filter((p) => p.placeholder)];
+  const linkBtn = (l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${ICONS[l.icon] || ""}${esc(l.label)}</a>`;
 
   root.innerHTML = `
     <header class="hp">
@@ -35,59 +36,47 @@ async function renderHome() {
         <div class="handle">${esc(profile.name)}</div>
         <p class="bio">${esc(profile.bio)}</p>
       </div>
-      <nav class="quick">
-        ${profile.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${ICONS[l.icon] || ""}${esc(l.label)}</a>`).join("")}
-      </nav>
+      <div class="link-groups">
+        ${(profile.groups || []).map((g) => `
+          <div class="lg">
+            <div class="lg-head"><span class="lg-label">${esc(g.label)}</span>${g.note ? `<span class="lg-note">${esc(g.note)}</span>` : ""}</div>
+            <nav class="quick">${profile.links.filter((l) => l.group === g.id).map(linkBtn).join("")}</nav>
+          </div>`).join("")}
+      </div>
     </header>
 
-    ${series || featured ? `
-    <div class="section-label">기초부터 활용까지</div>
-    <div class="path">
-      ${series ? `
-      <a class="card step" href="${esc(series.url)}" target="_blank" rel="noopener">
-        <div class="step-visual basic">
-          <span class="big">1<small>분</small></span>
-          <span class="ep">EP.22</span>
-          <span class="play">${ICONS.play}</span>
-        </div>
-        <div class="step-body">
-          <span class="step-no">01 · 기초</span>
-          <h2>${esc(series.title)}</h2>
-          <p class="summary">${esc(series.desc)}</p>
-          <p class="progress">${esc(series.progress)}</p>
-          <span class="step-cta">${ICONS.youtube}${esc(series.cta)} →</span>
-        </div>
-      </a>` : ""}
-      ${featured ? `
-      <a class="card step" href="${detailHref(featured)}">
-        <div class="step-visual">
-          <img src="${esc(featured.thumb || featured.cover)}" alt="${esc(featured.name)} 데모">
-          <span class="play">${ICONS.play}</span>
-        </div>
-        <div class="step-body">
-          <span class="step-no">02 · 활용</span>
-          <h2>${esc(featured.name)}</h2>
-          <p class="summary">${esc(featured.tagline)}</p>
-          ${tags(featured.tags)}
-          <span class="step-cta">자세히 보기 →</span>
-        </div>
-      </a>` : ""}
-    </div>` : ""}
+    ${featured ? `
+    <div class="section-label">대표 프로젝트</div>
+    <a class="card featured wide" href="${detailHref(featured)}">
+      <div class="thumb">
+        <img src="${esc(featured.thumb || featured.cover)}" alt="${esc(featured.name)} 데모">
+        <span class="badge">DEMO</span>
+        <span class="play">${ICONS.play}</span>
+      </div>
+      <div class="body">
+        <h2>${esc(featured.name)}</h2>
+        <p class="tagline">${esc(featured.tagline)}</p>
+        <p class="summary">${esc(featured.summary)}</p>
+        ${tags(featured.tags)}
+        <span class="step-cta">자세히 보기 →</span>
+      </div>
+    </a>` : ""}
 
-    <div class="section-label">프로젝트</div>
-    <div class="grid">
-      ${rest.map((p) => p.placeholder ? `
-        <div class="card tile placeholder" aria-hidden="true">
+    ${others.length ? `
+    <div class="section-label">다른 프로젝트</div>
+    <div class="squares">
+      ${others.map((p) => p.placeholder ? `
+        <div class="card sq placeholder" aria-hidden="true">
           <div class="icon"></div>
           <h3>${esc(p.name)}</h3>
-          <p>${esc(p.summary)}</p>
+          <p>${esc(p.tagline || p.summary)}</p>
         </div>` : `
-        <a class="card tile" href="${detailHref(p)}">
+        <a class="card sq" href="${detailHref(p)}">
           <div class="icon">${p.icon ? `<img src="${esc(p.icon)}" alt="">` : ""}</div>
           <h3>${esc(p.name)}</h3>
           <p>${esc(p.tagline)}</p>
         </a>`).join("")}
-    </div>
+    </div>` : ""}
 
     <div class="foot">© ${new Date().getFullYear()} ${esc(profile.name)}</div>
   `;
