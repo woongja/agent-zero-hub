@@ -193,6 +193,8 @@ async function renderDetail() {
     root.innerHTML = `<a class="back" href="./">← 홈으로</a><p>프로젝트를 찾을 수 없어요.</p>`;
     return;
   }
+  // projects with their own page (e.g. 1분 AI 기초 -> basics.html) have no detail page here
+  if (p.href) { location.replace(p.href); return; }
   document.title = `${p.name} · Agent_zero`;
 
   const sec = (n, id, title, lead, body) => `
