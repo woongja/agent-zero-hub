@@ -112,8 +112,8 @@ function partView(p) {
       <p class="bhero-lead">${besc(p.name)}</p>
       <p class="bhero-now">${eps.length} / ${size}편 올라왔어요.${left ? ` ${left}편 남았어요.` : ""}</p>
     </section>
-    <div class="eps">${eps.map(epRow).join("")}</div>
     ${nextHere ? nextCard() : ""}
+    <div class="eps">${eps.map(epRow).join("")}</div>
     <div class="foot">${besc(dateKo(DATA.updated))} 기준</div>`;
 }
 
