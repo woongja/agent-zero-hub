@@ -98,6 +98,55 @@ function codeBlock(id, text) {
   return `<div class="code"><pre id="${id}">${esc(text)}</pre><button class="copy" data-target="${id}">복사</button></div>`;
 }
 
+function mediaItems(p) {
+  const items = [{ kind: "video", label: "데모 영상" }];
+  (p.gallery || []).forEach((g) => items.push({ kind: "image", src: g.src, label: g.alt }));
+  return items;
+}
+
+function viewerBlock(p) {
+  const items = mediaItems(p);
+  const v = p.video || {};
+  return `
+    <div class="viewer">
+      <div class="stage-wrap">
+        <div class="stage card video" id="stage"></div>
+        <div class="stage-cap" id="stage-cap"></div>
+      </div>
+      <div class="thumbs" role="tablist" aria-label="사용 화면 목록">
+        ${items.map((it, i) => `
+          <button class="thumb-btn" role="tab" data-i="${i}" aria-selected="${i === 0}">
+            ${it.kind === "video"
+              ? (v.poster ? `<img src="${esc(v.poster)}" alt="">` : `<span class="thumb-empty"></span>`) + `<span class="thumb-play">${ICONS.play}</span>`
+              : `<img src="${esc(it.src)}" alt="" loading="lazy">`}
+            <span class="thumb-label">${esc(it.label)}</span>
+          </button>`).join("")}
+      </div>
+    </div>`;
+}
+
+function wireViewer(root, p) {
+  const items = mediaItems(p);
+  const stage = root.querySelector("#stage");
+  const cap = root.querySelector("#stage-cap");
+  if (!stage) return;
+  const show = (i) => {
+    const it = items[i];
+    if (it.kind === "video") {
+      const html = videoBlock(p);
+      const tmp = document.createElement("div");
+      tmp.innerHTML = html;
+      stage.innerHTML = tmp.querySelector(".frame").outerHTML;
+    } else {
+      stage.innerHTML = `<div class="frame"><img src="${esc(it.src)}" alt="${esc(it.label)}"></div>`;
+    }
+    cap.textContent = it.label;
+    root.querySelectorAll(".thumb-btn").forEach((b) => b.setAttribute("aria-selected", String(+b.dataset.i === i)));
+  };
+  root.querySelectorAll(".thumb-btn").forEach((b) => b.addEventListener("click", () => show(+b.dataset.i)));
+  show(0);
+}
+
 async function renderDetail() {
   const { projects } = await loadData();
   const slug = new URLSearchParams(location.search).get("p");
@@ -135,16 +184,13 @@ async function renderDetail() {
       </div>
     </section>
 
-    ${sec(next(), "demo", "실제로 써 보면", "말로 부르고, 화면을 같이 보고, 대신 움직이는 모습이에요.", `
-      ${videoBlock(p)}
-      ${p.gallery?.length ? `<div class="gal">${p.gallery.map((g) => `<figure class="card"><img src="${esc(g.src)}" alt="${esc(g.alt)}" loading="lazy"><figcaption>${esc(g.alt)}</figcaption></figure>`).join("")}</div>` : ""}
-    `)}
+    ${sec(next(), "demo", "사용 화면", "목록에서 고르면 크게 볼 수 있어요.", viewerBlock(p))}
 
     ${p.features?.length ? sec(next(), "features", "할 수 있는 것", "", `
       <div class="fgrid">${p.features.map((f) => `<div class="card fcard"><h3>${esc(f.title)}</h3><p>${esc(f.body)}</p></div>`).join("")}</div>
     `) : ""}
 
-    ${p.safety?.length ? sec(next(), "safety", "안심하고 쓰도록", "메일·웹·화면에서 읽은 내용에 휘둘리지 않게 막아 둬요.", `
+    ${p.safety?.length ? sec(next(), "safety", "보안 장치", "메일·웹·화면에서 읽은 내용에 휘둘리지 않게 막아 둬요.", `
       <div class="sgrid">${p.safety.map((s) => `<div class="card scard"><span class="dot">✓</span><div><h3>${esc(s.title)}</h3><p>${esc(s.body)}</p></div></div>`).join("")}</div>
     `) : ""}
 
@@ -161,6 +207,7 @@ async function renderDetail() {
     ${p.github ? `<a class="cta" href="${esc(p.github)}" target="_blank" rel="noopener">${ICONS.github}GitHub에서 보기</a>` : ""}
   `;
 
+  wireViewer(root, p);
   root.querySelectorAll("[data-tab]").forEach((b) =>
     b.addEventListener("click", () => {
       root.querySelectorAll("[data-tab]").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
