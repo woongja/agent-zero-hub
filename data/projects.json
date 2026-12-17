@@ -16,19 +16,6 @@
         "url": "https://www.youtube.com/@x_agent_zero/shorts",
         "icon": "youtube",
         "group": "basics"
-      },
-      {
-        "label": "전체 편",
-        "url": "basics.html",
-        "icon": "list",
-        "group": "basics",
-        "internal": true
-      },
-      {
-        "label": "GitHub",
-        "url": "https://github.com/woongja",
-        "icon": "github",
-        "group": "projects"
       }
     ],
     "groups": [
@@ -36,11 +23,6 @@
         "id": "basics",
         "label": "AI 기초",
         "note": "1분 AI 기초 · CNN 진행 중"
-      },
-      {
-        "id": "projects",
-        "label": "프로젝트",
-        "note": "1인 프로젝트"
       }
     ]
   },

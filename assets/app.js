@@ -42,7 +42,7 @@ async function renderHome() {
         <p class="bio">${esc(profile.bio)}</p>
       </div>
       <div class="link-groups">
-        ${(profile.groups || []).map((g) => `
+        ${(profile.groups || []).filter((g) => profile.links.some((l) => l.group === g.id)).map((g) => `
           <div class="lg">
             <div class="lg-head"><span class="lg-label">${esc(g.label)}</span>${g.note ? `<span class="lg-note">${esc(g.note)}</span>` : ""}</div>
             <nav class="quick">${profile.links.filter((l) => l.group === g.id).map(linkBtn).join("")}</nav>
