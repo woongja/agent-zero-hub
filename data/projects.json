@@ -39,9 +39,9 @@
       "cover": "projects/haetae/banner-ko.png",
       "thumb": "projects/haetae/hud-overview.png",
       "video": {
-        "type": "none",
-        "src": "",
-        "poster": ""
+        "type": "mp4",
+        "src": "projects/haetae/demo.mp4",
+        "poster": "projects/haetae/demo-poster.jpg"
       },
       "gallery": [
         {
