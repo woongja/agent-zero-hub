@@ -187,12 +187,13 @@ async function renderDetail() {
       <div class="actions">
         ${p.install || p.claudePrompt ? `<a class="btn primary" href="#install">설치하기</a>` : ""}
         ${p.github ? `<a class="btn" href="${esc(p.github)}" target="_blank" rel="noopener">${ICONS.github}GitHub</a>` : ""}
+        ${(p.links || []).map((l, i) => `<a class="btn${!p.install && !p.claudePrompt && i === 0 ? " primary" : ""}" href="${esc(l.url)}" target="_blank" rel="noopener">${ICONS[l.icon] || ""}${esc(l.label)}</a>`).join("")}
       </div>
     </section>
 
-    ${sec(next(), "demo", "사용 화면", "목록에서 고르면 크게 볼 수 있어요.", viewerBlock(p))}
+    ${p.gallery?.length || p.video?.src ? sec(next(), "demo", "사용 화면", "목록에서 고르면 크게 볼 수 있어요.", viewerBlock(p)) : ""}
 
-    ${p.features?.length ? sec(next(), "features", "할 수 있는 것", "", `
+    ${p.features?.length ? sec(next(), "features", p.featuresTitle || "할 수 있는 것", p.featuresLead || "", `
       <div class="fgrid">${p.features.map((f) => `<div class="card fcard"><h3>${esc(f.title)}</h3><p>${esc(f.body)}</p></div>`).join("")}</div>
     `) : ""}
 
@@ -210,7 +211,8 @@ async function renderDetail() {
       ${p.install ? `<div data-panel="manual" ${p.claudePrompt ? "hidden" : ""}>${codeBlock("cmd", p.install)}<p class="hint">키(API 키, 전화번호)는 .env에만 넣습니다.</p></div>` : ""}
     `) : ""}
 
-    ${p.github ? `<a class="cta" href="${esc(p.github)}" target="_blank" rel="noopener">${ICONS.github}GitHub에서 보기</a>` : ""}
+    ${p.github ? `<a class="cta" href="${esc(p.github)}" target="_blank" rel="noopener">${ICONS.github}GitHub에서 보기</a>`
+      : p.links?.length ? `<a class="cta" href="${esc(p.links[0].url)}" target="_blank" rel="noopener">${ICONS[p.links[0].icon] || ""}${esc(p.links[0].label)}에서 보기</a>` : ""}
   `;
 
   wireViewer(root, p);
