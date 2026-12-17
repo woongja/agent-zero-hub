@@ -27,7 +27,8 @@ async function renderHome() {
   const rest = projects.filter((p) => p !== featured);
 
   root.innerHTML = `
-    <header class="profile">
+    <div class="top">
+    <header class="profile card-ish">
       <img class="avatar" src="${esc(profile.avatar)}" alt="">
       <div class="handle">${esc(profile.handle)}</div>
       <p class="bio">${esc(profile.bio)}</p>
@@ -37,7 +38,6 @@ async function renderHome() {
     </header>
 
     ${featured ? `
-    <div class="section-label">Featured</div>
     <a class="card featured" href="${detailHref(featured)}">
       <div class="thumb">
         <img src="${esc(featured.thumb || featured.cover)}" alt="${esc(featured.name)} 데모">
@@ -51,6 +51,7 @@ async function renderHome() {
         ${tags(featured.tags)}
       </div>
     </a>` : ""}
+    </div>
 
     <div class="section-label">Projects</div>
     <div class="grid">
@@ -113,11 +114,15 @@ async function renderDetail() {
       ${tags(p.tags)}
     </section>
 
+    <div class="detail">
+    <div class="col-media">
     ${videoBlock(p)}
 
     ${p.cover ? `<div class="card banner"><img src="${esc(p.cover)}" alt="${esc(p.name)} 배너"></div>` : ""}
     ${p.gallery?.length ? `<div class="shots">${p.gallery.map((g) => `<img src="${esc(g.src)}" alt="${esc(g.alt)}" loading="lazy">`).join("")}</div>` : ""}
 
+    </div>
+    <div class="col-info">
     ${p.features?.length ? `
     <section class="sec">
       <h2>할 수 있는 것</h2>
@@ -143,6 +148,8 @@ async function renderDetail() {
     </section>` : ""}
 
     ${p.github ? `<a class="cta" href="${esc(p.github)}" target="_blank" rel="noopener">${ICONS.github}GitHub에서 보기</a>` : ""}
+    </div>
+    </div>
   `;
 
   root.querySelectorAll("[data-tab]").forEach((b) =>
