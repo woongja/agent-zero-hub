@@ -1,0 +1,70 @@
+{
+  "profile": {
+    "handle": "@x_agent_zero",
+    "name": "Agent Zero",
+    "bio": "AI 에이전트를 직접 만들고, 쓰고, 기록합니다.",
+    "avatar": "projects/haetae/logo.png",
+    "links": [
+      { "label": "Instagram", "url": "https://www.instagram.com/x_agent_zero/", "icon": "instagram" },
+      { "label": "GitHub", "url": "https://github.com/woongja", "icon": "github" }
+    ]
+  },
+  "projects": [
+    {
+      "slug": "haetae",
+      "featured": true,
+      "name": "해태 (Haetae)",
+      "tagline": "보고, 듣고, 대신 움직이는 개인 비서 하네스",
+      "summary": "말로 부르면 듣고, 화면을 같이 보고, 메일·일정·조사·브라우저 작업을 대신 해 주는 JARVIS 스타일 AI 비서.",
+      "tags": ["Voice", "Agent", "macOS", "Safety"],
+      "status": "Open source",
+      "cover": "projects/haetae/banner-ko.png",
+      "thumb": "projects/haetae/hud-overview.png",
+      "video": { "type": "none", "src": "", "poster": "" },
+      "gallery": [
+        { "src": "projects/haetae/hud-overview.png", "alt": "작업 패널과 승인 카드" },
+        { "src": "projects/haetae/hud-listen.png", "alt": "듣는 중" },
+        { "src": "projects/haetae/hud-speak.png", "alt": "답하는 중" }
+      ],
+      "features": [
+        { "title": "음성 대화", "body": "\"해태\"라고 부르면 듣고 답해요. 말하는 중에 끊고 다시 말해도 됩니다." },
+        { "title": "조사 작업", "body": "따로 떨어진 작업 공간에서 웹을 조사하고 결과를 파일로 남겨요." },
+        { "title": "메일·일정", "body": "메일을 분류·요약하고 일정을 알려 줘요. 보내기·쓰기는 승인 후에만." },
+        { "title": "아침 브리핑", "body": "아침에 맥을 처음 열면 오늘 일정과 메일을 음성으로 알려 줘요." },
+        { "title": "브라우저 작업", "body": "허락한 사이트에서 검색·예매·주문까지. 결제는 휴대폰 문자로만 승인." },
+        { "title": "화면 같이 보기", "body": "\"이 표 뭐야?\"처럼 지금 보는 화면을 함께 보고 답해요." }
+      ],
+      "safety": [
+        { "title": "AI는 버튼을 누를 수 없어요", "body": "AI는 제안만 하고, 실행 여부는 정해진 규칙(코드)이 결정해요." },
+        { "title": "수상한 지시는 따르지 않아요", "body": "메일·웹에 이상한 지시가 있어도 읽은 직후엔 권한이 줄고 내 승인을 기다려요." },
+        { "title": "돈이 드는 일은 문자로만", "body": "결제처럼 되돌릴 수 없는 일은 휴대폰 승인 코드로만 진행돼요." },
+        { "title": "언제든 멈춤", "body": "⌃⌥⌘를 1초 누르면 하던 일이 전부 바로 멈춰요." }
+      ],
+      "requirements": [
+        "Mac (Apple Silicon)",
+        "Claude Code — Pro 이상 구독",
+        "추천: ElevenLabs 구독 (자연스러운 한국어 음성)",
+        "선택: iPhone (전화 대화, 문자 승인)"
+      ],
+      "install": "git clone https://github.com/woongja/haetae-jarvis.git\ncd haetae-jarvis\nbin/haetae setup\nbin/haetae doctor",
+      "claudePrompt": "https://github.com/woongja/haetae-jarvis 를 내 맥에 설치해줘.\n1. ~/haetae-jarvis 에 git clone 해줘.\n2. README의 '설치 방법'을 읽고 bin/haetae setup 을 실행해줘.\n3. .env 에 들어갈 키(API 키, 전화번호)는 내가 직접 넣을 테니 묻지 말고 자리만 알려줘.\n4. bin/haetae doctor 로 점검하고, 빠진 권한이나 의존성을 정리해서 알려줘.\n5. 음성·HUD 같은 추가 기능은 켜기 전에 나한테 먼저 물어봐줘.",
+      "github": "https://github.com/woongja/haetae-jarvis"
+    },
+    {
+      "slug": "coming-1",
+      "name": "다음 프로젝트",
+      "tagline": "준비 중",
+      "summary": "새 에이전트 프로젝트가 곧 올라와요.",
+      "tags": ["Soon"],
+      "placeholder": true
+    },
+    {
+      "slug": "coming-2",
+      "name": "다음 프로젝트",
+      "tagline": "준비 중",
+      "summary": "새 에이전트 프로젝트가 곧 올라와요.",
+      "tags": ["Soon"],
+      "placeholder": true
+    }
+  ]
+}

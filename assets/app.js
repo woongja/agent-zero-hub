@@ -1,0 +1,165 @@
+const ICONS = {
+  instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
+  github: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>',
+  play: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
+};
+
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+async function loadData() {
+  const res = await fetch("data/projects.json", { cache: "no-cache" });
+  return res.json();
+}
+
+function tags(list) {
+  return `<div class="tags">${(list || []).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>`;
+}
+
+function detailHref(p) {
+  return `project.html?p=${encodeURIComponent(p.slug)}`;
+}
+
+/* ---------- home ---------- */
+async function renderHome() {
+  const { profile, projects } = await loadData();
+  const root = document.getElementById("app");
+  const featured = projects.find((p) => p.featured);
+  const rest = projects.filter((p) => p !== featured);
+
+  root.innerHTML = `
+    <header class="profile">
+      <img class="avatar" src="${esc(profile.avatar)}" alt="">
+      <div class="handle">${esc(profile.handle)}</div>
+      <p class="bio">${esc(profile.bio)}</p>
+      <nav class="quick">
+        ${profile.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${ICONS[l.icon] || ""}${esc(l.label)}</a>`).join("")}
+      </nav>
+    </header>
+
+    ${featured ? `
+    <div class="section-label">Featured</div>
+    <a class="card featured" href="${detailHref(featured)}">
+      <div class="thumb">
+        <img src="${esc(featured.thumb || featured.cover)}" alt="${esc(featured.name)} 데모">
+        <span class="badge">DEMO</span>
+        <span class="play">${ICONS.play}</span>
+      </div>
+      <div class="body">
+        <h2>${esc(featured.name)}</h2>
+        <p class="tagline">${esc(featured.tagline)}</p>
+        <p class="summary">${esc(featured.summary)}</p>
+        ${tags(featured.tags)}
+      </div>
+    </a>` : ""}
+
+    <div class="section-label">Projects</div>
+    <div class="grid">
+      ${rest.map((p) => p.placeholder ? `
+        <div class="card tile placeholder" aria-hidden="true">
+          <div class="icon"></div>
+          <h3>${esc(p.name)}</h3>
+          <p>${esc(p.summary)}</p>
+        </div>` : `
+        <a class="card tile" href="${detailHref(p)}">
+          <div class="icon">${p.icon ? `<img src="${esc(p.icon)}" alt="">` : ""}</div>
+          <h3>${esc(p.name)}</h3>
+          <p>${esc(p.tagline)}</p>
+        </a>`).join("")}
+    </div>
+
+    <div class="foot">© ${new Date().getFullYear()} ${esc(profile.handle)}</div>
+  `;
+}
+
+/* ---------- detail ---------- */
+function videoBlock(p) {
+  const v = p.video || {};
+  let inner;
+  if (v.type === "mp4" && v.src) {
+    inner = `<video src="${esc(v.src)}" poster="${esc(v.poster || "")}" controls playsinline preload="metadata"></video>`;
+  } else if (v.type === "youtube" && v.src) {
+    inner = `<iframe src="https://www.youtube-nocookie.com/embed/${esc(v.src)}" title="${esc(p.name)} 데모 영상" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+  } else if (v.type === "link" && v.src) {
+    inner = `<a href="${esc(v.src)}" target="_blank" rel="noopener"><img src="${esc(v.poster || p.cover)}" alt=""><span class="play">${ICONS.play}</span></a>`;
+  } else {
+    inner = v.poster
+      ? `<img src="${esc(v.poster)}" alt=""><span class="badge">영상 준비 중</span>`
+      : `<div class="empty"><span class="play">${ICONS.play}</span><span class="empty-label">영상 준비 중</span></div>`;
+  }
+  return `<div class="card video"><div class="frame">${inner}</div><div class="caption">실제 사용 영상</div></div>`;
+}
+
+function codeBlock(id, text) {
+  return `<div class="code"><pre id="${id}">${esc(text)}</pre><button class="copy" data-target="${id}">복사</button></div>`;
+}
+
+async function renderDetail() {
+  const { projects } = await loadData();
+  const slug = new URLSearchParams(location.search).get("p");
+  const p = projects.find((x) => x.slug === slug && !x.placeholder);
+  const root = document.getElementById("app");
+  if (!p) {
+    root.innerHTML = `<a class="back" href="./">← 홈으로</a><p>프로젝트를 찾을 수 없어요.</p>`;
+    return;
+  }
+  document.title = `${p.name} · Agent Zero`;
+
+  root.innerHTML = `
+    <a class="back" href="./">← 홈으로</a>
+    <section class="hero">
+      <h1>${esc(p.name)}</h1>
+      <p class="tagline">${esc(p.tagline)}</p>
+      <p class="summary">${esc(p.summary)}</p>
+      ${tags(p.tags)}
+    </section>
+
+    ${videoBlock(p)}
+
+    ${p.cover ? `<div class="card banner"><img src="${esc(p.cover)}" alt="${esc(p.name)} 배너"></div>` : ""}
+    ${p.gallery?.length ? `<div class="shots">${p.gallery.map((g) => `<img src="${esc(g.src)}" alt="${esc(g.alt)}" loading="lazy">`).join("")}</div>` : ""}
+
+    ${p.features?.length ? `
+    <section class="sec">
+      <h2>할 수 있는 것</h2>
+      <div class="feat">${p.features.map((f) => `<div class="card"><h3>${esc(f.title)}</h3><p>${esc(f.body)}</p></div>`).join("")}</div>
+    </section>` : ""}
+
+    ${p.safety?.length ? `
+    <section class="sec safe">
+      <h2>안심하고 쓰도록</h2>
+      ${p.safety.map((s) => `<div class="card"><span class="dot">✓</span><div><h3>${esc(s.title)}</h3><p>${esc(s.body)}</p></div></div>`).join("")}
+    </section>` : ""}
+
+    ${p.install || p.claudePrompt ? `
+    <section class="sec">
+      <h2>설치하기</h2>
+      ${p.requirements?.length ? `<ul class="req">${p.requirements.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>` : ""}
+      <div class="tabs" role="tablist">
+        ${p.claudePrompt ? `<button role="tab" aria-selected="true" data-tab="claude">클로드에게 맡기기</button>` : ""}
+        ${p.install ? `<button role="tab" aria-selected="${p.claudePrompt ? "false" : "true"}" data-tab="manual">직접 설치</button>` : ""}
+      </div>
+      ${p.claudePrompt ? `<div data-panel="claude">${codeBlock("prompt", p.claudePrompt)}<p class="hint">Claude Code를 열고 위 문장을 그대로 붙여 넣으세요.</p></div>` : ""}
+      ${p.install ? `<div data-panel="manual" ${p.claudePrompt ? "hidden" : ""}>${codeBlock("cmd", p.install)}<p class="hint">키(API 키, 전화번호)는 .env에만 넣습니다.</p></div>` : ""}
+    </section>` : ""}
+
+    ${p.github ? `<a class="cta" href="${esc(p.github)}" target="_blank" rel="noopener">${ICONS.github}GitHub에서 보기</a>` : ""}
+  `;
+
+  root.querySelectorAll("[data-tab]").forEach((b) =>
+    b.addEventListener("click", () => {
+      root.querySelectorAll("[data-tab]").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
+      root.querySelectorAll("[data-panel]").forEach((pn) => (pn.hidden = pn.dataset.panel !== b.dataset.tab));
+    })
+  );
+  root.querySelectorAll(".copy").forEach((b) =>
+    b.addEventListener("click", async () => {
+      const text = document.getElementById(b.dataset.target).textContent;
+      try { await navigator.clipboard.writeText(text); b.textContent = "복사됨"; }
+      catch { b.textContent = "실패"; }
+      setTimeout(() => (b.textContent = "복사"), 1500);
+    })
+  );
+}
+
+if (document.body.dataset.page === "detail") renderDetail();
+else renderHome();
