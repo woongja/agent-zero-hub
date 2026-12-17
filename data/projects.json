@@ -18,6 +18,13 @@
         "group": "basics"
       },
       {
+        "label": "전체 편",
+        "url": "basics",
+        "icon": "list",
+        "group": "basics",
+        "internal": true
+      },
+      {
         "label": "GitHub",
         "url": "https://github.com/woongja",
         "icon": "github",
@@ -129,6 +136,7 @@
     },
     {
       "slug": "ai-basics",
+      "href": "basics",
       "name": "1분 AI 기초",
       "tagline": "AI 개념을 1분 쇼츠로 쉽게",
       "status": "진행 중",

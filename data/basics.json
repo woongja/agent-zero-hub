@@ -1,0 +1,330 @@
+{
+  "updated": "2026-12-17",
+  "total": 196,
+  "parts": [
+    {
+      "no": 1,
+      "name": "신경망의 기본 블록",
+      "short": "신경망 기초",
+      "first": 1,
+      "last": 12
+    },
+    {
+      "no": 2,
+      "name": "이미지를 이해하는 AI: CNN",
+      "short": "CNN",
+      "first": 13,
+      "last": 25
+    },
+    {
+      "no": 3,
+      "name": "순서를 기억하는 AI: RNN",
+      "short": "RNN",
+      "first": 26,
+      "last": 37
+    },
+    {
+      "no": 4,
+      "name": "트랜스포머의 탄생",
+      "short": "트랜스포머",
+      "first": 38,
+      "last": 54
+    },
+    {
+      "no": 5,
+      "name": "머신러닝을 더 깊이 이해하기",
+      "short": "머신러닝",
+      "first": 55,
+      "last": 62
+    },
+    {
+      "no": 6,
+      "name": "생성형 AI",
+      "short": "생성 AI",
+      "first": 63,
+      "last": 75
+    },
+    {
+      "no": 7,
+      "name": "음성·영상·멀티모달 AI",
+      "short": "멀티모달",
+      "first": 76,
+      "last": 81
+    },
+    {
+      "no": 8,
+      "name": "LLM부터 AI 에이전트까지",
+      "short": "LLM",
+      "first": 82,
+      "last": 109
+    },
+    {
+      "no": 9,
+      "name": "AI Engineering 기초",
+      "short": "엔지니어링",
+      "first": 110,
+      "last": 121
+    },
+    {
+      "no": 10,
+      "name": "RAG Engineering 실전",
+      "short": "RAG",
+      "first": 122,
+      "last": 134
+    },
+    {
+      "no": 11,
+      "name": "AI Agent Engineering",
+      "short": "에이전트",
+      "first": 135,
+      "last": 148
+    },
+    {
+      "no": 12,
+      "name": "Harness Engineering",
+      "short": "하네스",
+      "first": 149,
+      "last": 166
+    },
+    {
+      "no": 13,
+      "name": "AI 평가·신뢰성·보안",
+      "short": "평가·보안",
+      "first": 167,
+      "last": 181
+    },
+    {
+      "no": 14,
+      "name": "LLMOps와 실제 서비스 운영",
+      "short": "LLMOps",
+      "first": 182,
+      "last": 196
+    }
+  ],
+  "episodes": [
+    {
+      "no": 1,
+      "title": "뉴런 (퍼셉트론)",
+      "series": null,
+      "part": 1,
+      "concept": "입력에 가중치를 곱하고 합산해 임계값에 따라 판단",
+      "date": "2026-10-23",
+      "instagram": "https://www.instagram.com/reel/De1QSKuCV1g/",
+      "youtube": "FBO2kUVy7zE"
+    },
+    {
+      "no": 2,
+      "title": "다층 퍼셉트론 + 활성화 함수",
+      "series": null,
+      "part": 1,
+      "concept": "여러 층과 비선형 활성화 함수로 복잡한 패턴을 표현",
+      "date": "2026-10-24",
+      "instagram": "https://www.instagram.com/reel/De3HlW7jADl/",
+      "youtube": "7dyaKVK7EkM"
+    },
+    {
+      "no": 3,
+      "title": "손실 함수 (Loss Function)",
+      "series": null,
+      "part": 1,
+      "concept": "예측과 정답의 차이를 손실 값으로 측정",
+      "date": "2026-10-24",
+      "instagram": "https://www.instagram.com/reel/De4EWE5AF4L/",
+      "youtube": "8H8lyFemkS0"
+    },
+    {
+      "no": 4,
+      "title": "경사하강법 (Gradient Descent)",
+      "series": null,
+      "part": 1,
+      "concept": "손실이 감소하는 방향으로 가중치를 업데이트",
+      "date": "2026-10-25",
+      "instagram": "https://www.instagram.com/reel/De6xDjfFLVR/",
+      "youtube": "WH82Laep82o"
+    },
+    {
+      "no": 5,
+      "title": "역전파가 필요한 이유",
+      "series": null,
+      "part": 1,
+      "concept": "두 가중치의 기울기에 같이 필요한 공통 비율을 손실 쪽에서 먼저 한 번 구해, 두 기울기를 구할 때 그대로 가져다 쓰는 방법이 역전파",
+      "date": "2026-10-28",
+      "instagram": "https://www.instagram.com/reel/DfBodyVjbxv/",
+      "youtube": "ASH-WNM6w58"
+    },
+    {
+      "no": 6,
+      "title": "역전파 계산은 어떻게 할까?",
+      "series": null,
+      "part": 1,
+      "concept": "단계마다 몇 배씩 바뀌는지를 곱하는 연쇄 법칙으로 두 기울기를 실제 숫자로 계산. 곱으로 나뉘기 때문에 공통 비율을 다시 쓸 수 있음",
+      "date": "2026-10-29",
+      "instagram": "https://www.instagram.com/reel/DfFEWI7jtJ4/",
+      "youtube": "Ucb20fD8VCQ"
+    },
+    {
+      "no": 7,
+      "title": "AI는 학습률이 왜 필요할까?",
+      "series": null,
+      "part": 1,
+      "concept": "업데이트의 크기를 결정하는 값. 너무 크면 불안정하고 너무 작으면 느림",
+      "date": "2026-10-30",
+      "instagram": "https://www.instagram.com/reel/DfHuVnpjpML/",
+      "youtube": "JIprWNrfmv0"
+    },
+    {
+      "no": 8,
+      "title": "AI는 많은 데이터를 어떻게 학습할까요?",
+      "series": null,
+      "part": 1,
+      "concept": "데이터를 작은 묶음으로 나누고 반복 학습하는 과정",
+      "date": "2026-11-02",
+      "instagram": "https://www.instagram.com/reel/DfPCz2nin4k/",
+      "youtube": "4K3-tcCBZuI"
+    },
+    {
+      "no": 9,
+      "title": "묶음마다 학습 방향이 바뀌면, AI는 어떻게 할까?",
+      "series": null,
+      "part": 1,
+      "concept": "미니배치마다 기울기로 가중치를 업데이트하는 SGD와, 이전 기울기를 참고하는 모멘텀. Adam은 별도 편 후보",
+      "date": "2026-11-06",
+      "instagram": "https://www.instagram.com/reel/DfZIojhjTkn/",
+      "youtube": "Wz7dARvDtnE"
+    },
+    {
+      "no": 10,
+      "title": "AI도 공부와 시험을 따로 볼까?",
+      "series": null,
+      "part": 1,
+      "concept": "학습, 모델 선택, 최종 평가 데이터를 분리하는 이유",
+      "date": "2026-11-08",
+      "instagram": "https://www.instagram.com/reel/DfdlMeuFPWi/",
+      "youtube": "Bvgap7XAaOA"
+    },
+    {
+      "no": 11,
+      "title": "공부는 잘하는데 시험은 못 본다면?",
+      "series": null,
+      "part": 1,
+      "concept": "학습 데이터를 지나치게 외워 새로운 데이터에 일반화하지 못하는 현상",
+      "date": "2026-11-11",
+      "instagram": "https://www.instagram.com/reel/DfmOAYYlNBX/",
+      "youtube": "7rlJNO5FZhY"
+    },
+    {
+      "no": 12,
+      "title": "AI가 문제집만 외우지 않게 하려면?",
+      "series": null,
+      "part": 1,
+      "concept": "학습 중 일부 뉴런의 출력을 무작위로 제거해 과적합을 완화",
+      "date": "2026-11-14",
+      "instagram": "https://www.instagram.com/reel/Dfs3q5WCkK0/",
+      "youtube": "J0jCP6Vo8ok"
+    },
+    {
+      "no": 13,
+      "title": "AI에게 이미지는 어떻게 보일까요?",
+      "series": null,
+      "part": 2,
+      "concept": "이미지는 픽셀로 이루어진 숫자 배열",
+      "date": "2026-11-17",
+      "instagram": "https://www.instagram.com/reel/Df06pfKAvdt/",
+      "youtube": "4c-zMXa8UOQ"
+    },
+    {
+      "no": 14,
+      "title": "AI는 이미지에서 특징을 어떻게 찾을까요?",
+      "series": null,
+      "part": 2,
+      "concept": "작은 커널이 이미지를 훑으며 지역 특징을 추출하고 가중치를 공유",
+      "date": "2026-11-23",
+      "instagram": "https://www.instagram.com/reel/DgElLi5jXS6/",
+      "youtube": "NZ_iL6coMbU"
+    },
+    {
+      "no": 15,
+      "title": "필터마다 어떻게 다른 특징을 찾을까요?",
+      "series": null,
+      "part": 2,
+      "concept": "여러 필터가 서로 다른 특징을 학습하고 각각의 특징 맵 생성",
+      "date": "2026-11-25",
+      "instagram": "https://www.instagram.com/reel/DgKX4E3tFH4/",
+      "youtube": "9I4GmnaHfKg"
+    },
+    {
+      "no": 16,
+      "title": "컬러 이미지는 어떻게 나눠 볼까요?",
+      "series": null,
+      "part": 2,
+      "concept": "RGB처럼 여러 채널의 정보를 함께 처리하는 방법",
+      "date": "2026-11-28",
+      "instagram": "https://www.instagram.com/reel/DgSGXPRT6SI/",
+      "youtube": "6haqT5ZQKIQ"
+    },
+    {
+      "no": 17,
+      "title": "특징 맵의 크기는 어떻게 조절할까요?",
+      "series": null,
+      "part": 2,
+      "concept": "커널의 이동 간격과 경계 처리로 특징 맵의 크기를 조절",
+      "date": "2026-12-01",
+      "instagram": "https://www.instagram.com/reel/DgZ0v7iI0tt/",
+      "youtube": "ReTFm_nta1w"
+    },
+    {
+      "no": 18,
+      "title": "크기를 줄여도 중요한 특징은 남을까요?",
+      "series": null,
+      "part": 2,
+      "concept": "특징 맵의 공간 크기를 줄이고 주요 정보를 요약",
+      "date": "2026-12-06",
+      "instagram": "https://www.instagram.com/reel/DgmspvAutZl/",
+      "youtube": "Gtg-shPufTA"
+    },
+    {
+      "no": 19,
+      "title": "수용 영역",
+      "series": "CNN",
+      "part": 2,
+      "concept": "층이 깊어질수록 더 넓은 영역의 정보를 반영할 수 있음",
+      "date": "2026-12-09",
+      "instagram": "https://www.instagram.com/reel/DgubEgqttmB/",
+      "youtube": "ZMY-0iEuPbE"
+    },
+    {
+      "no": 20,
+      "title": "CNN 전체 구조",
+      "series": "CNN",
+      "part": 2,
+      "concept": "합성곱 → 활성화 → 풀링 등으로 특징을 추출하고 최종 분류",
+      "date": "2026-12-11",
+      "instagram": "https://www.instagram.com/reel/Dgzk1gxhmo8/",
+      "youtube": "PbilQR3Vt0k"
+    },
+    {
+      "no": 21,
+      "title": "깊은 신경망의 학습 문제",
+      "series": "CNN",
+      "part": 2,
+      "concept": "깊이가 증가하면 최적화와 기울기 전달이 어려워질 수 있음",
+      "date": "2026-12-14",
+      "instagram": "https://www.instagram.com/reel/Dg7THV4wxKI/",
+      "youtube": "ApvPVvcFin0"
+    },
+    {
+      "no": 22,
+      "title": "배치 정규화",
+      "series": "CNN",
+      "part": 2,
+      "concept": "미니배치 통계를 이용해 중간 활성값을 정규화하고 학습을 안정화",
+      "date": "2026-12-16",
+      "instagram": "https://www.instagram.com/reel/DhAsBphQ48i/",
+      "youtube": "mtpTsQGY3go"
+    }
+  ],
+  "next": {
+    "no": 23,
+    "title": "잔차 연결 (ResNet)"
+  }
+}

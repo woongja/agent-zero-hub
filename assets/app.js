@@ -3,6 +3,7 @@ const ICONS = {
   github: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>',
   youtube: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>',
   play: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
+  list: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1" fill="currentColor"/><circle cx="3.5" cy="12" r="1" fill="currentColor"/><circle cx="3.5" cy="18" r="1" fill="currentColor"/></svg>',
 };
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -17,17 +18,21 @@ function tags(list) {
 }
 
 function detailHref(p) {
-  return `project.html?p=${encodeURIComponent(p.slug)}`;
+  return p.href || `project.html?p=${encodeURIComponent(p.slug)}`;
 }
 
 /* ---------- home ---------- */
 async function renderHome() {
   const { profile, projects } = await loadData();
+  // 1분 AI 기초 progress comes from data/basics.json (tools/export_basics.py), so it never goes stale by hand
+  const basics = await fetch("data/basics.json", { cache: "no-cache" }).then((r) => r.json()).catch(() => null);
+  const lastEp = basics?.episodes?.[basics.episodes.length - 1];
+  if (lastEp) profile.groups = (profile.groups || []).map((g) => g.id === "basics" ? { ...g, note: `1분 AI 기초 · EP.${lastEp.no}까지` } : g);
   const root = document.getElementById("app");
   const featured = projects.find((p) => p.featured);
   // newest first: list order in projects.json; featured shown big, placeholders last
   const others = [...projects.filter((p) => !p.placeholder && p !== featured), ...projects.filter((p) => p.placeholder)];
-  const linkBtn = (l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${ICONS[l.icon] || ""}${esc(l.label)}</a>`;
+  const linkBtn = (l) => `<a href="${esc(l.url)}"${l.internal ? "" : ' target="_blank" rel="noopener"'}>${ICONS[l.icon] || ""}${esc(l.label)}</a>`;
 
   root.innerHTML = `
     <header class="hp">
