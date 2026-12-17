@@ -51,6 +51,27 @@ function nextCard() {
     </section>`;
 }
 
+function epLinks(e) {
+  return `
+      <div class="ep-links">
+        <a href="${besc(e.instagram)}" target="_blank" rel="noopener">${B_ICONS.instagram}릴스</a>
+        <a href="https://www.youtube.com/shorts/${encodeURIComponent(e.youtube)}" target="_blank" rel="noopener">${B_ICONS.youtube}쇼츠</a>
+      </div>`;
+}
+
+function latestCard(e) {
+  return `
+    <section class="blatest card">
+      <div class="ep-head">
+        <span class="blatest-no">최근 편 EP.${pad(e.no)}</span>
+        <span class="ep-date">${dateKo(e.date)}</span>
+      </div>
+      <h2>${besc(e.title)}</h2>
+      ${e.concept ? `<p>${besc(e.concept)}</p>` : ""}
+      ${epLinks(e)}
+    </section>`;
+}
+
 function overview() {
   const latest = DATA.episodes[DATA.episodes.length - 1];
   const nowPart = DATA.parts.find((p) => p.no === latest.part);
@@ -61,8 +82,8 @@ function overview() {
       <p class="bhero-lead">AI 개념 하나를 1분 쇼츠 하나로. 퍼셉트론부터 AI 에이전트 운영까지 ${DATA.total}편을 차례대로 올려요.</p>
       <p class="bhero-now">지금 ${DATA.episodes.length}편까지 올라왔어요.${nowPart ? ` <span class="nb">${nowPart.no}부 ${besc(nowPart.short)}</span> 편을 올리고 있어요.` : ""}</p>
     </section>
+    <div class="bpair">${latestCard(latest)}${nextCard()}</div>
     <section class="pgrid" aria-label="1부부터 ${DATA.parts.length}부까지">${DATA.parts.map(partBox).join("")}</section>
-    ${nextCard()}
     <div class="foot">${besc(dateKo(DATA.updated))} 기준</div>`;
 }
 
@@ -75,10 +96,7 @@ function epRow(e) {
       </div>
       <h3>${besc(e.title)}</h3>
       ${e.concept ? `<p>${besc(e.concept)}</p>` : ""}
-      <div class="ep-links">
-        <a href="${besc(e.instagram)}" target="_blank" rel="noopener">${B_ICONS.instagram}릴스</a>
-        <a href="https://www.youtube.com/shorts/${encodeURIComponent(e.youtube)}" target="_blank" rel="noopener">${B_ICONS.youtube}쇼츠</a>
-      </div>
+      ${epLinks(e)}
     </article>`;
 }
 
