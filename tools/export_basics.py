@@ -81,7 +81,9 @@ def build(db, curriculum_text):
                          "instagram": r["permalink"], "youtube": r["video_id"]})
     last = episodes[-1]["no"] if episodes else 0
     nxt = rows.get(last + 1)
-    return {"updated": date.today().isoformat(), "total": max(rows) if rows else 0, "parts": part_list,
+    # the newest episode's date, not today: the file only changes when an episode does (the studio pushes on change)
+    updated = max(e["date"] for e in episodes) if episodes else date.today().isoformat()
+    return {"updated": updated, "total": max(rows) if rows else 0, "parts": part_list,
             "episodes": episodes,
             "next": {"no": last + 1, "title": TAG.sub("", nxt[1])} if nxt else None}
 

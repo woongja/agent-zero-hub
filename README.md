@@ -9,7 +9,7 @@ Edit `data/projects.json`: add a new object at the TOP of `projects` (newest fir
 Video slot: `video.type` is `mp4` (file path), `youtube` (video id), `link` (Reels/any URL), or `none`.
 
 ## 1분 AI 기초 page (`/basics`)
-`basics.html` reads `data/basics.json`. After a new episode is published on both Instagram and YouTube, regenerate it from the studio (read-only) and commit:
+`basics.html` reads `data/basics.json`. The reels studio regenerates and pushes it by itself whenever an episode is up on both Instagram and YouTube (it pulls the latest `main` first). To do it by hand:
 ```
 python tools/export_basics.py --db <studio.db> --curriculum <CURRICULUM.md>
 ```
