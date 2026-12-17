@@ -6,44 +6,34 @@ body[data-page="basics"] main { word-break: keep-all; overflow-wrap: break-word;
 .bhero h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: -.02em; }
 .bhero-lead { margin: 0; max-width: 640px; text-wrap: balance; color: var(--muted); font-size: 15px; }
 .bhero-now { margin: 10px 0 0; text-wrap: balance; color: var(--cyan); font-size: 14px; font-weight: 600; }
+.pview-no { display: block; margin-bottom: 4px; font-family: var(--mono); font-size: 13px; color: var(--cyan); }
 
-/* the 196-episode map: one row per part, one cell per episode */
-.bmap { --cell: 10px; --gap: 2px; margin-top: 18px; padding: 14px 14px 12px; display: flex; flex-direction: column; gap: 7px; }
-.bmap-row { display: grid; grid-template-columns: 90px 1fr; align-items: start; gap: 8px; }
-.bmap-label { font-size: 12px; line-height: var(--cell); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-top: 1px; }
-.bmap-label b { font-family: var(--mono); font-weight: 500; margin-right: 2px; }
-.bmap-row.on .bmap-label { color: var(--text); }
-.bmap-row.on .bmap-label b { color: var(--cyan); }
-.bmap-cells { display: flex; flex-wrap: wrap; gap: var(--gap); }
-.cell { display: inline-block; width: var(--cell); height: var(--cell); border-radius: 3px; border: 1px solid rgba(255, 255, 255, .12); background: rgba(255, 255, 255, .02); }
-.cell.done { background: var(--cyan); border-color: var(--cyan); box-shadow: 0 0 6px rgba(94, 230, 255, .45); }
-a.cell.done:hover, a.cell.done:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
-.cell.next { border: 1.5px solid var(--purple); box-shadow: 0 0 8px rgba(167, 139, 250, .5); animation: next-pulse 1.8s ease-in-out infinite; }
-@keyframes next-pulse { 50% { box-shadow: 0 0 2px rgba(167, 139, 250, .2); } }
-.bmap-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 6px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); }
-.bmap-legend span { display: inline-flex; align-items: center; gap: 6px; }
-.bmap-legend .cell { animation: none; }
+/* the 14 part boxes */
+.pgrid { margin-top: 22px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.pbox { padding: 14px 14px 12px; display: flex; flex-direction: column; gap: 3px; min-height: 128px; color: inherit; text-decoration: none; transition: border-color .15s, transform .15s; }
+.pbox-no { font-family: var(--mono); font-size: 12px; color: var(--cyan); }
+.pbox-name { font-size: 18px; letter-spacing: -.01em; }
+.pbox-full { font-size: 12px; color: var(--muted); line-height: 1.4; }
+.pbox-bar { margin-top: auto; height: 4px; border-radius: 99px; background: rgba(255, 255, 255, .08); overflow: hidden; }
+.pbox-bar i { display: block; height: 100%; background: var(--cyan); border-radius: inherit; }
+.pbox-foot { display: flex; justify-content: space-between; align-items: baseline; margin-top: 6px; font-size: 12px; color: var(--muted); }
+.pbox-foot em { font-style: normal; }
+a.pbox:hover, a.pbox:focus-visible { border-color: var(--cyan); outline: none; transform: translateY(-2px); }
+.pbox.now { border-color: rgba(94, 230, 255, .45); box-shadow: 0 0 18px rgba(94, 230, 255, .12); }
+.pbox.now .pbox-foot em { color: var(--cyan); font-weight: 600; }
+.pbox.wait { opacity: .45; }
+.pbox.wait .pbox-no { color: var(--muted); }
 
 /* next episode + follow */
-.bnext { margin-top: 18px; padding: 18px; display: flex; flex-direction: column; gap: 14px; border-color: rgba(167, 139, 250, .3); }
+.bnext { margin-top: 22px; padding: 18px; display: flex; flex-direction: column; gap: 14px; border-color: rgba(167, 139, 250, .3); }
 .bnext-no { font-family: var(--mono); font-size: 12px; color: var(--purple); }
 .bnext h2 { margin: 4px 0 4px; font-size: 20px; letter-spacing: -.01em; }
 .bnext p { margin: 0; color: var(--muted); font-size: 14px; }
 .bnext-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .bnext-actions .btn.primary svg { color: var(--bg); }
 
-/* published episodes, grouped by part */
-.bpart { margin-top: 28px; }
-.bpart[open] { margin-top: 44px; }
-.bpart-title { display: flex; align-items: baseline; gap: 10px; padding: 0 0 12px; border-bottom: 1px solid var(--border); font-size: 19px; font-weight: 700; letter-spacing: -.01em; cursor: pointer; list-style: none; }
-.bpart-title::-webkit-details-marker { display: none; }
-.bpart-title em { margin-left: auto; font-style: normal; font-size: 13px; font-weight: 500; color: var(--muted); }
-.bpart-title em::after { content: "펼치기"; margin-left: 8px; color: var(--cyan); }
-.bpart[open] .bpart-title em::after { content: "접기"; }
-.bpart-title:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; border-radius: 4px; }
-.bpart[open] .eps { margin-top: 14px; }
-.bpart-title span { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--cyan); }
-.eps { display: grid; grid-template-columns: 1fr; gap: 10px; }
+/* one part's episodes */
+.eps { margin-top: 22px; display: grid; grid-template-columns: 1fr; gap: 10px; }
 .ep { padding: 14px 16px 15px; display: flex; flex-direction: column; gap: 4px; scroll-margin-top: 20px; }
 .ep:target { border-color: var(--cyan); box-shadow: 0 0 0 1px var(--cyan), 0 0 22px rgba(94, 230, 255, .18); }
 .ep-head { display: flex; justify-content: space-between; align-items: baseline; }
@@ -58,19 +48,16 @@ a.cell.done:hover, a.cell.done:focus-visible { outline: 2px solid #fff; outline-
 .ep-links a + a svg { color: #ff4e45; }
 
 @media (min-width: 640px) {
-  .bmap { --cell: 14px; --gap: 4px; padding: 18px 20px 14px; gap: 8px; }
-  .bmap-row { grid-template-columns: 150px 1fr; }
-  .bmap-label { font-size: 13px; }
+  .pgrid { grid-template-columns: repeat(3, 1fr); gap: 12px; }
   .eps { grid-template-columns: 1fr 1fr; }
   .bnext { flex-direction: row; align-items: center; justify-content: space-between; }
 }
 @media (min-width: 960px) {
   .bhero h1 { font-size: 38px; }
-  .bmap { --cell: 17px; }
+  .pgrid { grid-template-columns: repeat(4, 1fr); }
   .eps { grid-template-columns: repeat(3, 1fr); gap: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cell.next { animation: none; }
-  .ep { scroll-margin-top: 20px; }
-  html { scroll-behavior: auto; }
+  .pbox { transition: none; }
+  a.pbox:hover { transform: none; }
 }
