@@ -26,49 +26,53 @@ async function renderHome() {
   const root = document.getElementById("app");
   const featured = projects.find((p) => p.featured);
   // newest first: list order in projects.json; placeholders always last
-  // featured is shown once (big card), so it is left out of the grid
-  const rest = [...projects.filter((p) => !p.placeholder && p !== featured), ...projects.filter((p) => p.placeholder)];
+  const rest = [...projects.filter((p) => !p.placeholder), ...projects.filter((p) => p.placeholder)];
 
   root.innerHTML = `
-    <div class="top">
-    <header class="profile card-ish">
+    <header class="hp">
       <img class="avatar" src="${esc(profile.avatar)}" alt="">
-      <div class="handle">${esc(profile.handle)}</div>
-      <p class="bio">${esc(profile.bio)}</p>
+      <div class="hp-text">
+        <div class="handle">${esc(profile.name)}</div>
+        <p class="bio">${esc(profile.bio)}</p>
+      </div>
       <nav class="quick">
         ${profile.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${ICONS[l.icon] || ""}${esc(l.label)}</a>`).join("")}
       </nav>
     </header>
 
-    <div class="feat-col">
-    ${series ? `
-    <div class="section-label">${esc(series.label)}</div>
-    <a class="card series" href="${esc(series.url)}" target="_blank" rel="noopener">
-      <span class="series-icon">${ICONS.play}</span>
-      <span class="series-text">
-        <strong>${esc(series.title)}</strong>
-        <span>${esc(series.desc)}</span>
-        <em>${esc(series.progress)}</em>
-      </span>
-      <span class="series-cta">${ICONS.youtube}${esc(series.cta)}</span>
-    </a>` : ""}
-    ${featured ? `
-    <div class="section-label">대표 프로젝트</div>
-    <a class="card featured" href="${detailHref(featured)}">
-      <div class="thumb">
-        <img src="${esc(featured.thumb || featured.cover)}" alt="${esc(featured.name)} 데모">
-        <span class="badge">DEMO</span>
-        <span class="play">${ICONS.play}</span>
-      </div>
-      <div class="body">
-        <h2>${esc(featured.name)}</h2>
-        <p class="tagline">${esc(featured.tagline)}</p>
-        <p class="summary">${esc(featured.summary)}</p>
-        ${tags(featured.tags)}
-      </div>
-    </a>` : ""}
-    </div>
-    </div>
+    ${series || featured ? `
+    <div class="section-label">기초부터 활용까지</div>
+    <div class="path">
+      ${series ? `
+      <a class="card step" href="${esc(series.url)}" target="_blank" rel="noopener">
+        <div class="step-visual basic">
+          <span class="big">1<small>분</small></span>
+          <span class="ep">EP.22</span>
+          <span class="play">${ICONS.play}</span>
+        </div>
+        <div class="step-body">
+          <span class="step-no">01 · 기초</span>
+          <h2>${esc(series.title)}</h2>
+          <p class="summary">${esc(series.desc)}</p>
+          <p class="progress">${esc(series.progress)}</p>
+          <span class="step-cta">${ICONS.youtube}${esc(series.cta)} →</span>
+        </div>
+      </a>` : ""}
+      ${featured ? `
+      <a class="card step" href="${detailHref(featured)}">
+        <div class="step-visual">
+          <img src="${esc(featured.thumb || featured.cover)}" alt="${esc(featured.name)} 데모">
+          <span class="play">${ICONS.play}</span>
+        </div>
+        <div class="step-body">
+          <span class="step-no">02 · 활용</span>
+          <h2>${esc(featured.name)}</h2>
+          <p class="summary">${esc(featured.tagline)}</p>
+          ${tags(featured.tags)}
+          <span class="step-cta">자세히 보기 →</span>
+        </div>
+      </a>` : ""}
+    </div>` : ""}
 
     <div class="section-label">프로젝트</div>
     <div class="grid">
@@ -85,7 +89,7 @@ async function renderHome() {
         </a>`).join("")}
     </div>
 
-    <div class="foot">© ${new Date().getFullYear()} ${esc(profile.handle)}</div>
+    <div class="foot">© ${new Date().getFullYear()} ${esc(profile.name)}</div>
   `;
 }
 
