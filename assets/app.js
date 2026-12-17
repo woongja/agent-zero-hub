@@ -24,7 +24,8 @@ async function renderHome() {
   const { profile, projects } = await loadData();
   const root = document.getElementById("app");
   const featured = projects.find((p) => p.featured);
-  const rest = projects.filter((p) => p !== featured);
+  // newest first: list order in projects.json; placeholders always last
+  const rest = [...projects.filter((p) => !p.placeholder), ...projects.filter((p) => p.placeholder)];
 
   root.innerHTML = `
     <div class="top">
@@ -38,6 +39,8 @@ async function renderHome() {
     </header>
 
     ${featured ? `
+    <div class="feat-col">
+    <div class="section-label">대표 프로젝트</div>
     <a class="card featured" href="${detailHref(featured)}">
       <div class="thumb">
         <img src="${esc(featured.thumb || featured.cover)}" alt="${esc(featured.name)} 데모">
@@ -50,10 +53,11 @@ async function renderHome() {
         <p class="summary">${esc(featured.summary)}</p>
         ${tags(featured.tags)}
       </div>
-    </a>` : ""}
+    </a>
+    </div>` : ""}
     </div>
 
-    <div class="section-label">Projects</div>
+    <div class="section-label">프로젝트</div>
     <div class="grid">
       ${rest.map((p) => p.placeholder ? `
         <div class="card tile placeholder" aria-hidden="true">

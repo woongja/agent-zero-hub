@@ -104,7 +104,8 @@
       ],
       "install": "git clone https://github.com/woongja/haetae-jarvis.git\ncd haetae-jarvis\nbin/haetae setup\nbin/haetae doctor",
       "claudePrompt": "https://github.com/woongja/haetae-jarvis 를 내 맥에 설치해줘.\n1. ~/haetae-jarvis 에 git clone 해줘.\n2. README의 '설치 방법'을 읽고 bin/haetae setup 을 실행해줘.\n3. .env 에 들어갈 키(API 키, 전화번호)는 내가 직접 넣을 테니 묻지 말고 자리만 알려줘.\n4. bin/haetae doctor 로 점검하고, 빠진 권한이나 의존성을 정리해서 알려줘.\n5. 음성·HUD 같은 추가 기능은 켜기 전에 나한테 먼저 물어봐줘.",
-      "github": "https://github.com/woongja/haetae-jarvis"
+      "github": "https://github.com/woongja/haetae-jarvis",
+      "icon": "projects/haetae/logo.png"
     },
     {
       "slug": "coming-1",
@@ -128,16 +129,6 @@
     },
     {
       "slug": "coming-3",
-      "name": "다음 프로젝트",
-      "tagline": "준비 중",
-      "summary": "새 에이전트 프로젝트가 곧 올라와요.",
-      "tags": [
-        "Soon"
-      ],
-      "placeholder": true
-    },
-    {
-      "slug": "coming-4",
       "name": "다음 프로젝트",
       "tagline": "준비 중",
       "summary": "새 에이전트 프로젝트가 곧 올라와요.",

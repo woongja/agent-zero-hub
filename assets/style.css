@@ -212,3 +212,10 @@ a.card:hover, a.card:focus-visible { border-color: var(--border-hi); background:
 
 .top-banner { margin: 0 0 14px; }
 .top-banner img { width: 100%; }
+
+/* featured column with label */
+.feat-col { display: flex; flex-direction: column; min-width: 0; }
+.feat-col .featured { flex: 1; }
+@media (min-width: 960px) {
+  .feat-col .section-label { margin-top: 0; }
+}
