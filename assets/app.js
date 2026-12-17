@@ -80,6 +80,32 @@ async function renderHome() {
 
     <div class="foot">© ${new Date().getFullYear()} ${esc(profile.name)}</div>
   `;
+
+  // play the demo right here: clicking the thumbnail opens a video lightbox instead of the detail page
+  const v = featured?.video;
+  const thumb = root.querySelector(".featured .thumb");
+  if (thumb && v?.type === "mp4" && v.src) {
+    thumb.setAttribute("role", "button");
+    thumb.setAttribute("aria-label", `${featured.name} 데모 영상 재생`);
+    thumb.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); openVideo(v.src, v.poster); });
+  }
+}
+
+function openVideo(src, poster) {
+  const box = document.createElement("div");
+  box.className = "lightbox";
+  box.innerHTML = `
+    <div class="lb-inner" role="dialog" aria-modal="true" aria-label="데모 영상">
+      <button class="lb-close" aria-label="닫기">✕</button>
+      <video src="${esc(src)}" ${poster ? `poster="${esc(poster)}"` : ""} controls autoplay playsinline></video>
+    </div>`;
+  const close = () => { box.querySelector("video").pause(); box.remove(); document.removeEventListener("keydown", onKey); document.body.style.overflow = ""; };
+  const onKey = (e) => { if (e.key === "Escape") close(); };
+  box.addEventListener("click", (e) => { if (e.target === box || e.target.closest(".lb-close")) close(); });
+  document.addEventListener("keydown", onKey);
+  document.body.style.overflow = "hidden";
+  document.body.appendChild(box);
+  box.querySelector(".lb-close").focus();
 }
 
 /* ---------- detail ---------- */

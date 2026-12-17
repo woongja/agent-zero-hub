@@ -408,3 +408,11 @@ body[data-page="detail"] .wrap { max-width: 980px; }
   .featured.wide h2 { font-size: 28px; }
   .squares { grid-template-columns: repeat(6, 1fr); gap: 14px; }
 }
+
+/* ---------- video lightbox (home) ---------- */
+.featured .thumb[role="button"] { cursor: pointer; }
+.featured .thumb[role="button"]:hover .play { background: rgba(94,230,255,.35); border-color: var(--cyan); }
+.lightbox { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 16px; background: rgba(5,6,10,.82); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.lb-inner { position: relative; width: min(1100px, 100%); }
+.lb-inner video { width: 100%; border-radius: 14px; border: 1px solid var(--border-hi); background: #000; display: block; }
+.lb-close { position: absolute; top: -44px; right: 0; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 16px; color: var(--text); background: var(--surface-2); border: 1px solid var(--border); }
