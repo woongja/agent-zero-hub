@@ -106,8 +106,8 @@ async function renderDetail() {
   document.title = `${p.name} · Agent Zero`;
 
   root.innerHTML = `
-    <a class="back" href="./">← 홈으로</a>
     ${p.cover ? `<div class="card banner top-banner"><img src="${esc(p.cover)}" alt="${esc(p.name)} 배너"></div>` : ""}
+    <a class="back" href="./">← 홈으로</a>
     <section class="hero">
       <h1>${esc(p.name)}</h1>
       <p class="tagline">${esc(p.tagline)}</p>

@@ -210,5 +210,5 @@ a.card:hover, a.card:focus-visible { border-color: var(--border-hi); background:
   .grid { grid-template-columns: repeat(4, 1fr); }
 }
 
-.top-banner { margin: 0 0 22px; }
+.top-banner { margin: 0 0 14px; }
 .top-banner img { width: 100%; }
