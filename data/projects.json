@@ -1,7 +1,7 @@
 {
   "profile": {
     "handle": "@x_agent_zero",
-    "name": "Agent Zero",
+    "name": "Agent_zero",
     "bio": "AI, 생각보다 어렵지 않아요 — 기초부터 활용까지",
     "avatar": "assets/agent_zero.png",
     "links": [
@@ -9,6 +9,11 @@
         "label": "Instagram",
         "url": "https://www.instagram.com/x_agent_zero/",
         "icon": "instagram"
+      },
+      {
+        "label": "YouTube",
+        "url": "https://www.youtube.com/@x_agent_zero/shorts",
+        "icon": "youtube"
       },
       {
         "label": "GitHub",
@@ -22,7 +27,7 @@
       "slug": "haetae",
       "featured": true,
       "name": "해태 (Haetae)",
-      "tagline": "보고, 듣고, 대신 움직이는 개인 비서 하네스",
+      "tagline": "보고, 듣고, 대신 움직이는 맥북 AI 비서",
       "summary": "말로 부르면 듣고, 화면을 같이 보고, 메일·일정·조사·브라우저 작업을 대신 해 주는 JARVIS 스타일 AI 비서.",
       "tags": [
         "Voice",
@@ -116,26 +121,14 @@
         "Soon"
       ],
       "placeholder": true
-    },
-    {
-      "slug": "coming-2",
-      "name": "다음 프로젝트",
-      "tagline": "준비 중",
-      "summary": "새 에이전트 프로젝트가 곧 올라와요.",
-      "tags": [
-        "Soon"
-      ],
-      "placeholder": true
-    },
-    {
-      "slug": "coming-3",
-      "name": "다음 프로젝트",
-      "tagline": "준비 중",
-      "summary": "새 에이전트 프로젝트가 곧 올라와요.",
-      "tags": [
-        "Soon"
-      ],
-      "placeholder": true
     }
-  ]
+  ],
+  "series": {
+    "label": "기초",
+    "title": "1분 AI 기초",
+    "desc": "AI 개념을 1분 쇼츠로 쉽게 풀어요.",
+    "progress": "지금 EP.22 배치 정규화까지 연재 중",
+    "url": "https://www.youtube.com/@x_agent_zero/shorts",
+    "cta": "쇼츠 보기"
+  }
 }

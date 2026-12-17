@@ -1,6 +1,7 @@
 const ICONS = {
   instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
   github: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>',
+  youtube: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>',
   play: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
 };
 
@@ -21,11 +22,12 @@ function detailHref(p) {
 
 /* ---------- home ---------- */
 async function renderHome() {
-  const { profile, projects } = await loadData();
+  const { profile, projects, series } = await loadData();
   const root = document.getElementById("app");
   const featured = projects.find((p) => p.featured);
   // newest first: list order in projects.json; placeholders always last
-  const rest = [...projects.filter((p) => !p.placeholder), ...projects.filter((p) => p.placeholder)];
+  // featured is shown once (big card), so it is left out of the grid
+  const rest = [...projects.filter((p) => !p.placeholder && p !== featured), ...projects.filter((p) => p.placeholder)];
 
   root.innerHTML = `
     <div class="top">
@@ -38,8 +40,19 @@ async function renderHome() {
       </nav>
     </header>
 
-    ${featured ? `
     <div class="feat-col">
+    ${series ? `
+    <div class="section-label">${esc(series.label)}</div>
+    <a class="card series" href="${esc(series.url)}" target="_blank" rel="noopener">
+      <span class="series-icon">${ICONS.play}</span>
+      <span class="series-text">
+        <strong>${esc(series.title)}</strong>
+        <span>${esc(series.desc)}</span>
+        <em>${esc(series.progress)}</em>
+      </span>
+      <span class="series-cta">${ICONS.youtube}${esc(series.cta)}</span>
+    </a>` : ""}
+    ${featured ? `
     <div class="section-label">대표 프로젝트</div>
     <a class="card featured" href="${detailHref(featured)}">
       <div class="thumb">
@@ -53,8 +66,8 @@ async function renderHome() {
         <p class="summary">${esc(featured.summary)}</p>
         ${tags(featured.tags)}
       </div>
-    </a>
-    </div>` : ""}
+    </a>` : ""}
+    </div>
     </div>
 
     <div class="section-label">프로젝트</div>
@@ -156,7 +169,7 @@ async function renderDetail() {
     root.innerHTML = `<a class="back" href="./">← 홈으로</a><p>프로젝트를 찾을 수 없어요.</p>`;
     return;
   }
-  document.title = `${p.name} · Agent Zero`;
+  document.title = `${p.name} · Agent_zero`;
 
   const sec = (n, id, title, lead, body) => `
     <section class="dsec" id="${id}">
