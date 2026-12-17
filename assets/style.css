@@ -209,3 +209,6 @@ a.card:hover, a.card:focus-visible { border-color: var(--border-hi); background:
 @media (min-width: 1100px) {
   .grid { grid-template-columns: repeat(4, 1fr); }
 }
+
+.top-banner { margin: 0 0 22px; }
+.top-banner img { width: 100%; }

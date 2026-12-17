@@ -107,6 +107,7 @@ async function renderDetail() {
 
   root.innerHTML = `
     <a class="back" href="./">← 홈으로</a>
+    ${p.cover ? `<div class="card banner top-banner"><img src="${esc(p.cover)}" alt="${esc(p.name)} 배너"></div>` : ""}
     <section class="hero">
       <h1>${esc(p.name)}</h1>
       <p class="tagline">${esc(p.tagline)}</p>
@@ -118,7 +119,6 @@ async function renderDetail() {
     <div class="col-media">
     ${videoBlock(p)}
 
-    ${p.cover ? `<div class="card banner"><img src="${esc(p.cover)}" alt="${esc(p.name)} 배너"></div>` : ""}
     ${p.gallery?.length ? `<div class="shots">${p.gallery.map((g) => `<img src="${esc(g.src)}" alt="${esc(g.alt)}" loading="lazy">`).join("")}</div>` : ""}
 
     </div>
