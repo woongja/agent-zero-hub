@@ -109,51 +109,56 @@ async function renderDetail() {
   }
   document.title = `${p.name} · Agent Zero`;
 
+  const sec = (n, id, title, lead, body) => `
+    <section class="dsec" id="${id}">
+      <div class="dsec-head">
+        <span class="num">${n}</span>
+        <div><h2>${title}</h2>${lead ? `<p class="lead">${lead}</p>` : ""}</div>
+      </div>
+      ${body}
+    </section>`;
+  let n = 0;
+  const next = () => String(++n).padStart(2, "0");
+
   root.innerHTML = `
     ${p.cover ? `<div class="card banner top-banner"><img src="${esc(p.cover)}" alt="${esc(p.name)} 배너"></div>` : ""}
     <a class="back" href="./">← 홈으로</a>
-    <section class="hero">
+
+    <section class="dhero">
       <h1>${esc(p.name)}</h1>
       <p class="tagline">${esc(p.tagline)}</p>
       <p class="summary">${esc(p.summary)}</p>
       ${tags(p.tags)}
+      <div class="actions">
+        ${p.install || p.claudePrompt ? `<a class="btn primary" href="#install">설치하기</a>` : ""}
+        ${p.github ? `<a class="btn" href="${esc(p.github)}" target="_blank" rel="noopener">${ICONS.github}GitHub</a>` : ""}
+      </div>
     </section>
 
-    <div class="detail">
-    <div class="col-media">
-    ${videoBlock(p)}
+    ${sec(next(), "demo", "실제로 써 보면", "말로 부르고, 화면을 같이 보고, 대신 움직이는 모습이에요.", `
+      ${videoBlock(p)}
+      ${p.gallery?.length ? `<div class="gal">${p.gallery.map((g) => `<figure class="card"><img src="${esc(g.src)}" alt="${esc(g.alt)}" loading="lazy"><figcaption>${esc(g.alt)}</figcaption></figure>`).join("")}</div>` : ""}
+    `)}
 
-    ${p.gallery?.length ? `<div class="shots">${p.gallery.map((g) => `<img src="${esc(g.src)}" alt="${esc(g.alt)}" loading="lazy">`).join("")}</div>` : ""}
+    ${p.features?.length ? sec(next(), "features", "할 수 있는 것", "", `
+      <div class="fgrid">${p.features.map((f) => `<div class="card fcard"><h3>${esc(f.title)}</h3><p>${esc(f.body)}</p></div>`).join("")}</div>
+    `) : ""}
 
-    </div>
-    <div class="col-info">
-    ${p.features?.length ? `
-    <section class="sec">
-      <h2>할 수 있는 것</h2>
-      <div class="feat">${p.features.map((f) => `<div class="card"><h3>${esc(f.title)}</h3><p>${esc(f.body)}</p></div>`).join("")}</div>
-    </section>` : ""}
+    ${p.safety?.length ? sec(next(), "safety", "안심하고 쓰도록", "메일·웹·화면에서 읽은 내용에 휘둘리지 않게 막아 둬요.", `
+      <div class="sgrid">${p.safety.map((s) => `<div class="card scard"><span class="dot">✓</span><div><h3>${esc(s.title)}</h3><p>${esc(s.body)}</p></div></div>`).join("")}</div>
+    `) : ""}
 
-    ${p.safety?.length ? `
-    <section class="sec safe">
-      <h2>안심하고 쓰도록</h2>
-      ${p.safety.map((s) => `<div class="card"><span class="dot">✓</span><div><h3>${esc(s.title)}</h3><p>${esc(s.body)}</p></div></div>`).join("")}
-    </section>` : ""}
-
-    ${p.install || p.claudePrompt ? `
-    <section class="sec">
-      <h2>설치하기</h2>
-      ${p.requirements?.length ? `<ul class="req">${p.requirements.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>` : ""}
+    ${p.install || p.claudePrompt ? sec(next(), "install", "설치하기", "Claude Code에 프롬프트를 붙여 넣으면 알아서 설치해요.", `
+      ${p.requirements?.length ? `<div class="card reqcard"><div class="reqtitle">필요한 것</div><ul>${p.requirements.map((r) => `<li>${esc(r)}</li>`).join("")}</ul></div>` : ""}
       <div class="tabs" role="tablist">
         ${p.claudePrompt ? `<button role="tab" aria-selected="true" data-tab="claude">클로드에게 맡기기</button>` : ""}
         ${p.install ? `<button role="tab" aria-selected="${p.claudePrompt ? "false" : "true"}" data-tab="manual">직접 설치</button>` : ""}
       </div>
       ${p.claudePrompt ? `<div data-panel="claude">${codeBlock("prompt", p.claudePrompt)}<p class="hint">Claude Code를 열고 위 문장을 그대로 붙여 넣으세요.</p></div>` : ""}
       ${p.install ? `<div data-panel="manual" ${p.claudePrompt ? "hidden" : ""}>${codeBlock("cmd", p.install)}<p class="hint">키(API 키, 전화번호)는 .env에만 넣습니다.</p></div>` : ""}
-    </section>` : ""}
+    `) : ""}
 
     ${p.github ? `<a class="cta" href="${esc(p.github)}" target="_blank" rel="noopener">${ICONS.github}GitHub에서 보기</a>` : ""}
-    </div>
-    </div>
   `;
 
   root.querySelectorAll("[data-tab]").forEach((b) =>
