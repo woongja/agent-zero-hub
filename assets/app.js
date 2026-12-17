@@ -27,7 +27,7 @@ async function renderHome() {
   // 1분 AI 기초 progress comes from data/basics.json (tools/export_basics.py), so it never goes stale by hand
   const basics = await fetch("data/basics.json", { cache: "no-cache" }).then((r) => r.json()).catch(() => null);
   const lastEp = basics?.episodes?.[basics.episodes.length - 1];
-  if (lastEp) profile.groups = (profile.groups || []).map((g) => g.id === "basics" ? { ...g, note: `1분 AI 기초 · EP.${lastEp.no}까지` } : g);
+  if (lastEp) profile.groups = (profile.groups || []).map((g) => g.id === "basics" ? { ...g, note: `1분 AI 기초 · EP.${lastEp.no} 진행 중` } : g);
   const root = document.getElementById("app");
   const featured = projects.find((p) => p.featured);
   // newest first: list order in projects.json; featured shown big, placeholders last
