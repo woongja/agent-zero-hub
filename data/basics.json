@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-18",
   "total": 196,
   "parts": [
     {
@@ -321,10 +321,20 @@
       "date": "2026-12-16",
       "instagram": "https://www.instagram.com/reel/DhAsBphQ48i/",
       "youtube": "mtpTsQGY3go"
+    },
+    {
+      "no": 23,
+      "title": "잔차 연결",
+      "series": "CNN",
+      "part": 2,
+      "concept": "입력을 출력에 더하는 지름길을 사용해 깊은 신경망의 학습을 도움",
+      "date": "2026-12-18",
+      "instagram": "https://www.instagram.com/reel/DhFmLgVsocX/",
+      "youtube": "XT3fL0_sN4Y"
     }
   ],
   "next": {
-    "no": 23,
-    "title": "잔차 연결 (ResNet)"
+    "no": 24,
+    "title": "데이터 증강 (Augmentation)"
   }
 }
