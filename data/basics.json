@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-20",
   "total": 196,
   "parts": [
     {
@@ -331,10 +331,20 @@
       "date": "2026-12-18",
       "instagram": "https://www.instagram.com/reel/DhFmLgVsocX/",
       "youtube": "XT3fL0_sN4Y"
+    },
+    {
+      "no": 24,
+      "title": "데이터 증강",
+      "series": "CNN",
+      "part": 2,
+      "concept": "회전, 자르기, 밝기 변화 등을 적용해 학습 데이터의 다양성 확대",
+      "date": "2026-12-20",
+      "instagram": "https://www.instagram.com/reel/DhKGkhiTL--/",
+      "youtube": "EZsjVjmi2Kw"
     }
   ],
   "next": {
-    "no": 24,
-    "title": "데이터 증강 (Augmentation)"
+    "no": 25,
+    "title": "전이 학습 (Transfer Learning)"
   }
 }
