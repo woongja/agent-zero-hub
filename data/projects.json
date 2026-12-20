@@ -16,6 +16,13 @@
         "url": "https://www.youtube.com/@x_agent_zero/shorts",
         "icon": "youtube",
         "group": "basics"
+      },
+      {
+        "label": "게임 목록",
+        "url": "roblox.html",
+        "icon": "roblox",
+        "group": "roblox",
+        "internal": true
       }
     ],
     "groups": [
@@ -23,10 +30,92 @@
         "id": "basics",
         "label": "AI 기초",
         "note": "1분 AI 기초"
+      },
+      {
+        "id": "roblox",
+        "label": "Roblox 게임",
+        "note": "직접 만든 로블록스 게임"
       }
     ]
   },
   "projects": [
+    {
+      "slug": "roblox",
+      "href": "roblox.html",
+      "name": "로블록스 게임 개발",
+      "tagline": "직접 만든 로블록스 게임",
+      "tags": [
+        "Roblox",
+        "Game"
+      ],
+      "icon": "projects/roblox/icon.svg"
+    },
+    {
+      "slug": "why-pet-dies",
+      "name": "이거 왜 자꾸 죽음?",
+      "tagline": "키우다 보면 어이없게 죽는 로블록스 펫 키우기 게임",
+      "summary": "알을 깨고 밥 주기·씻기기·놀아주기·산책으로 키워요. 문제는 아주 가끔, 정말 어이없는 이유로 펫이 세상을 떠난다는 것! (영문명: Why Does My Pet Keep Dying?!)",
+      "tags": [
+        "Roblox",
+        "Game",
+        "Pet",
+        "출시 v1"
+      ],
+      "status": "Live",
+      "cover": "projects/why-pet-dies/cover.jpg",
+      "thumb": "projects/why-pet-dies/cover.jpg",
+      "video": {
+        "type": "link",
+        "src": "https://www.roblox.com/games/103936663975029",
+        "poster": "projects/why-pet-dies/cover.jpg"
+      },
+      "gallery": [
+        {
+          "src": "projects/why-pet-dies/dragon.jpg",
+          "alt": "펫 키우는 섬"
+        },
+        {
+          "src": "projects/why-pet-dies/death.jpg",
+          "alt": "사망 카드: 모이 한 알이 너무 컸음"
+        }
+      ],
+      "featuresTitle": "이런 게임이에요",
+      "features": [
+        {
+          "title": "펫 99종 · 5등급",
+          "body": "노말부터 전설(0.03%)까지. 알을 깨 봐야 뭐가 나올지 알아요."
+        },
+        {
+          "title": "사망 도감 157종",
+          "body": "모이 한 알이 너무 컸음, 비누 밟고 트리플 악셀… 죽을 때마다 도감이 채워져요."
+        },
+        {
+          "title": "알비노 0.5%",
+          "body": "등급과 별개로 색이 바뀐 희귀 펫이 태어나요."
+        },
+        {
+          "title": "글로벌 타이탄",
+          "body": "전 세계에 동시에 10마리만 존재하는 5.00x 거대 펫."
+        },
+        {
+          "title": "졸업 펫 우리",
+          "body": "성장도 100%면 졸업! 졸업한 펫은 우리로 이사하고 산책 파트너가 돼요."
+        },
+        {
+          "title": "광장 장난",
+          "body": "팝콘 통 걷어차기, 옆집으로 굴리기, 섬 자리 바꾸기 회전까지."
+        }
+      ],
+      "links": [
+        {
+          "label": "Roblox",
+          "url": "https://www.roblox.com/games/103936663975029",
+          "icon": "roblox"
+        }
+      ],
+      "icon": "projects/why-pet-dies/icon.jpg",
+      "section": "roblox"
+    },
     {
       "slug": "haetae",
       "featured": true,
@@ -146,5 +235,13 @@
     "progress": "지금 EP.22 배치 정규화까지 연재 중",
     "url": "https://www.youtube.com/@x_agent_zero/shorts",
     "cta": "쇼츠 보기"
+  },
+  "robloxPage": {
+    "title": "로블록스 게임 개발",
+    "desc": "직접 기획하고 만든 로블록스 게임을 모아 둬요. 다음 게임도 만드는 중!",
+    "next": {
+      "name": "다음 게임",
+      "tagline": "개발 중"
+    }
   }
 }
