@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-20",
-  "total": 196,
+  "updated": "2026-12-21",
+  "total": 218,
   "parts": [
     {
       "no": 1,
@@ -42,63 +42,77 @@
       "name": "생성형 AI",
       "short": "생성 AI",
       "first": 63,
-      "last": 75
+      "last": 77
     },
     {
       "no": 7,
       "name": "음성·영상·멀티모달 AI",
       "short": "멀티모달",
-      "first": 76,
-      "last": 81
+      "first": 78,
+      "last": 84
     },
     {
       "no": 8,
-      "name": "LLM부터 AI 에이전트까지",
-      "short": "LLM",
-      "first": 82,
-      "last": 109
+      "name": "이미지 속 물체 찾기: 객체 탐지와 분할",
+      "short": "비전",
+      "first": 85,
+      "last": 90
     },
     {
       "no": 9,
-      "name": "AI Engineering 기초",
-      "short": "엔지니어링",
-      "first": 110,
-      "last": 121
+      "name": "피지컬 AI: 현실에서 움직이는 AI",
+      "short": "피지컬 AI",
+      "first": 91,
+      "last": 96
     },
     {
       "no": 10,
-      "name": "RAG Engineering 실전",
-      "short": "RAG",
-      "first": 122,
-      "last": 134
+      "name": "LLM부터 AI 에이전트까지",
+      "short": "LLM",
+      "first": 97,
+      "last": 126
     },
     {
       "no": 11,
-      "name": "AI Agent Engineering",
-      "short": "에이전트",
-      "first": 135,
-      "last": 148
+      "name": "AI Engineering 기초",
+      "short": "엔지니어링",
+      "first": 127,
+      "last": 138
     },
     {
       "no": 12,
-      "name": "Harness Engineering",
-      "short": "하네스",
-      "first": 149,
-      "last": 166
+      "name": "RAG Engineering 실전",
+      "short": "RAG",
+      "first": 139,
+      "last": 153
     },
     {
       "no": 13,
-      "name": "AI 평가·신뢰성·보안",
-      "short": "평가·보안",
-      "first": 167,
-      "last": 181
+      "name": "AI Agent Engineering",
+      "short": "에이전트",
+      "first": 154,
+      "last": 168
     },
     {
       "no": 14,
+      "name": "Harness Engineering",
+      "short": "하네스",
+      "first": 169,
+      "last": 187
+    },
+    {
+      "no": 15,
+      "name": "AI 평가·신뢰성·보안",
+      "short": "평가·보안",
+      "first": 188,
+      "last": 203
+    },
+    {
+      "no": 16,
       "name": "LLMOps와 실제 서비스 운영",
       "short": "LLMOps",
-      "first": 182,
-      "last": 196
+      "first": 204,
+      "last": 218
     }
   ],
   "episodes": [
@@ -341,10 +355,20 @@
       "date": "2026-12-20",
       "instagram": "https://www.instagram.com/reel/DhKGkhiTL--/",
       "youtube": "EZsjVjmi2Kw"
+    },
+    {
+      "no": 25,
+      "title": "전이 학습",
+      "series": "CNN",
+      "part": 2,
+      "concept": "이미 학습한 모델의 특징을 다른 문제에 활용",
+      "date": "2026-12-21",
+      "instagram": "https://www.instagram.com/reel/DhNUhpuzSmy/",
+      "youtube": "FRqF493FK_I"
     }
   ],
   "next": {
-    "no": 25,
-    "title": "전이 학습 (Transfer Learning)"
+    "no": 26,
+    "title": "순서 데이터"
   }
 }
