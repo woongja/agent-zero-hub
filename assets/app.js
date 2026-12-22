@@ -24,7 +24,7 @@ function detailHref(p) {
 
 /* ---------- home ---------- */
 async function renderHome() {
-  const { profile, projects } = await loadData();
+  const { profile, projects, ebooks } = await loadData();
   // 1분 AI 기초 progress comes from data/basics.json (tools/export_basics.py), so it never goes stale by hand
   const basics = await fetch("data/basics.json", { cache: "no-cache" }).then((r) => r.json()).catch(() => null);
   const lastEp = basics?.episodes?.[basics.episodes.length - 1];
@@ -67,6 +67,26 @@ async function renderHome() {
         <span class="step-cta">자세히 보기 →</span>
       </div>
     </a>` : ""}
+
+    ${ebooks?.length ? `
+    <div class="section-label">전자책 · GUMROAD</div>
+    <div class="ebooks">
+      ${ebooks.map((b) => `
+        <a class="card ebook" href="${esc(b.url)}" target="_blank" rel="noopener">
+          <div class="ebook-cover">
+            <img src="${esc(b.thumb)}" alt="${esc(b.title)} 표지" width="600" height="600" loading="lazy">
+            ${b.badge ? `<span class="badge">${esc(b.badge)}</span>` : ""}
+          </div>
+          <div class="ebook-body">
+            <h3 class="ebook-title">${esc(b.title)}</h3>
+            <p class="ebook-desc">${esc(b.desc)}</p>
+            <div class="ebook-foot">
+              <span class="ebook-price">${esc(b.price)}</span>
+              <span class="ebook-cta">Gumroad에서 보기 ↗</span>
+            </div>
+          </div>
+        </a>`).join("")}
+    </div>` : ""}
 
     ${others.length ? `
     <div class="section-label">다른 프로젝트</div>

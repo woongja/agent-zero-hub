@@ -228,6 +228,32 @@
       "placeholder": true
     }
   ],
+  "ebooks": [
+    {
+      "title": "Build Your Own Personal AI Assistant on Mac",
+      "desc": "A4 24쪽 · 음성 우선 맥 AI 비서 설계 가이드 (무권한 HUD, 2클릭 승인 게이트, 1,200토큰 메모리 예산)",
+      "price": "$15",
+      "url": "https://xagentzero.gumroad.com/l/mac-ai-assistant",
+      "thumb": "assets/ebooks/mac-ai-assistant.webp",
+      "badge": "PDF · EN"
+    },
+    {
+      "title": "Ship a Roblox Game with 3 AIs",
+      "desc": "A4 24쪽 · GPT 기획·Claude Code 구현·Codex 검수, v1→v45 실전 제작 로그 + 프롬프트 5종",
+      "price": "$9",
+      "url": "https://xagentzero.gumroad.com/l/roblox-ai-dev",
+      "thumb": "assets/ebooks/roblox-ai-dev.webp",
+      "badge": "PDF · EN"
+    },
+    {
+      "title": "No Slack Needed: Build an AI Team Chatroom on Your Mac",
+      "desc": "A4 24쪽 · FastAPI + SQLite + SSE + Tailscale Funnel로 주말 하루에 만든 멀티 에이전트 채팅방",
+      "price": "$9",
+      "url": "https://xagentzero.gumroad.com/l/ai-team-chatroom",
+      "thumb": "assets/ebooks/ai-team-chatroom.webp",
+      "badge": "PDF · EN"
+    }
+  ],
   "series": {
     "label": "기초",
     "title": "1분 AI 기초",

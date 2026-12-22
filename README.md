@@ -8,6 +8,10 @@ Static site (no build step), deployed on Vercel.
 Edit `data/projects.json`: add a new object at the TOP of `projects` (newest first; older ones shift right). Set `"featured": true` on the one shown as 대표 프로젝트. Put images in `projects/<slug>/`.
 Video slot: `video.type` is `mp4` (file path), `youtube` (video id), `link` (Reels/any URL), or `none`.
 
+## Add an ebook
+Edit `data/projects.json` → `ebooks` (shown as a 3-card row on the home page, in array order).
+Each entry: `title` (Gumroad title), `desc`, `price`, `url`, `thumb` (square image in `assets/ebooks/`), `badge`.
+
 ## 1분 AI 기초 page (`/basics`)
 `basics.html` reads `data/basics.json`. The reels studio regenerates and pushes it by itself whenever an episode is up on both Instagram and YouTube (it pulls the latest `main` first). To do it by hand:
 ```
