@@ -34,7 +34,7 @@ async function renderHome() {
   // newest first: list order in projects.json; featured shown big, placeholders last
   const others = [...projects.filter((p) => !p.placeholder && !p.section && p !== featured), ...projects.filter((p) => p.placeholder)];
   const linkBtn = (l) => `<a href="${esc(l.url)}"${l.internal ? "" : ' target="_blank" rel="noopener"'}>${ICONS[l.icon] || ""}${esc(l.label)}</a>`;
-  const projectCount = projects.filter((p) => !p.placeholder).length;
+  const projectCount = projects.filter((p) => !p.placeholder && !p.section).length;
 
   root.innerHTML = `
     <header class="hp">
