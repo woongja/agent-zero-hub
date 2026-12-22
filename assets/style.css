@@ -417,7 +417,46 @@ body[data-page="detail"] .wrap { max-width: 980px; }
 .lb-inner video { width: 100%; border-radius: 14px; border: 1px solid var(--border-hi); background: #000; display: block; }
 .lb-close { position: absolute; top: -44px; right: 0; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 16px; color: var(--text); background: var(--surface-2); border: 1px solid var(--border); }
 
-/* ---------- ebooks (home) ---------- */
+/* ---------- segmented tabs (home: 프로젝트 / 전자책) ---------- */
+.seg {
+  display: flex; gap: 4px; width: 100%; max-width: 420px; margin: 18px auto 4px; padding: 4px;
+  border-radius: 999px; background: var(--surface); border: 1px solid var(--border);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+.seg-btn {
+  flex: 1 1 0; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  font: inherit; font-size: 14px; font-weight: 600; letter-spacing: -.01em; color: var(--muted);
+  padding: 9px 12px; border-radius: 999px; border: 1px solid transparent; background: transparent; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color .2s, background .2s, border-color .2s, box-shadow .2s;
+}
+.seg-btn[hidden] { display: none; }
+.seg-btn:hover { color: var(--text); }
+.seg-btn:focus-visible { outline: none; color: var(--text); border-color: var(--border-hi); }
+.seg-btn[aria-selected="true"] {
+  color: var(--text);
+  background: linear-gradient(180deg, rgba(94, 230, 255, .14), rgba(167, 139, 250, .1));
+  border-color: rgba(94, 230, 255, .32);
+  box-shadow: 0 4px 18px rgba(94, 230, 255, .1), inset 0 1px 0 rgba(255, 255, 255, .05);
+}
+.seg-count {
+  font-family: var(--mono); font-size: 11px; line-height: 1; padding: 3px 6px; border-radius: 999px;
+  color: var(--muted); background: rgba(255, 255, 255, .05); border: 1px solid var(--border);
+  transition: color .2s, background .2s, border-color .2s;
+}
+.seg-btn[aria-selected="true"] .seg-count { color: var(--cyan); background: rgba(94, 230, 255, .12); border-color: rgba(94, 230, 255, .3); }
+.seg-panel { margin-top: 4px; }
+.seg-panel[hidden] { display: none; }
+.seg-panel > .section-label:first-child { margin-top: 18px; }
+.tab-intro { margin: 18px 2px 14px; color: var(--muted); font-size: 14px; }
+@media (min-width: 960px) {
+  .seg { max-width: 440px; margin-top: 22px; }
+  .seg-btn { font-size: 15px; padding: 10px 14px; }
+  .seg-panel > .section-label:first-child { margin-top: 22px; }
+  .tab-intro { margin: 22px 2px 16px; font-size: 14.5px; }
+}
+
+/* ---------- ebooks (home / 전자책 tab) ---------- */
 .ebooks { display: grid; grid-template-columns: 1fr; gap: 12px; }
 .ebook { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; padding: 12px; align-items: stretch; }
 .ebook-cover { position: relative; align-self: center; aspect-ratio: 1 / 1; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #0f1218; }

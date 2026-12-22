@@ -9,7 +9,7 @@ Edit `data/projects.json`: add a new object at the TOP of `projects` (newest fir
 Video slot: `video.type` is `mp4` (file path), `youtube` (video id), `link` (Reels/any URL), or `none`.
 
 ## Add an ebook
-Edit `data/projects.json` → `ebooks` (shown as a 3-card row on the home page, in array order).
+Edit `data/projects.json` → `ebooks` (shown as a 3-card row in the home page's `전자책` tab — `/` is the `프로젝트` tab, `/#ebooks` opens the ebook tab directly — in array order).
 Each entry: `title` (Gumroad title), `desc`, `price`, `url`, `thumb` (square image in `assets/ebooks/`), `badge`.
 
 ## 1분 AI 기초 page (`/basics`)

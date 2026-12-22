@@ -24,7 +24,7 @@ function detailHref(p) {
 
 /* ---------- home ---------- */
 async function renderHome() {
-  const { profile, projects, ebooks } = await loadData();
+  const { profile, projects, ebooks = [] } = await loadData();
   // 1분 AI 기초 progress comes from data/basics.json (tools/export_basics.py), so it never goes stale by hand
   const basics = await fetch("data/basics.json", { cache: "no-cache" }).then((r) => r.json()).catch(() => null);
   const lastEp = basics?.episodes?.[basics.episodes.length - 1];
@@ -34,6 +34,7 @@ async function renderHome() {
   // newest first: list order in projects.json; featured shown big, placeholders last
   const others = [...projects.filter((p) => !p.placeholder && !p.section && p !== featured), ...projects.filter((p) => p.placeholder)];
   const linkBtn = (l) => `<a href="${esc(l.url)}"${l.internal ? "" : ' target="_blank" rel="noopener"'}>${ICONS[l.icon] || ""}${esc(l.label)}</a>`;
+  const projectCount = projects.filter((p) => !p.placeholder).length;
 
   root.innerHTML = `
     <header class="hp">
@@ -51,61 +52,76 @@ async function renderHome() {
       </div>
     </header>
 
-    ${featured ? `
-    <div class="section-label">대표 프로젝트</div>
-    <a class="card featured wide" href="${detailHref(featured)}">
-      <div class="thumb">
-        <img src="${esc(featured.thumb || featured.cover)}" alt="${esc(featured.name)} 데모">
-        <span class="badge">DEMO</span>
-        <span class="play">${ICONS.play}</span>
-      </div>
-      <div class="body">
-        <h2>${esc(featured.name)}</h2>
-        <p class="tagline">${esc(featured.tagline)}</p>
-        <p class="summary">${esc(featured.summary)}</p>
-        ${tags(featured.tags)}
-        <span class="step-cta">자세히 보기 →</span>
-      </div>
-    </a>` : ""}
+    <div class="seg" role="tablist" aria-label="홈 보기 선택">
+      <button class="seg-btn" type="button" role="tab" id="tab-projects" aria-controls="panel-projects" aria-selected="true" data-tab="projects">
+        <span>프로젝트</span><span class="seg-count" title="프로젝트 ${projectCount}개">${projectCount}</span>
+      </button>
+      <button class="seg-btn" type="button" role="tab" id="tab-ebooks" aria-controls="panel-ebooks" aria-selected="false" data-tab="ebooks"${ebooks.length ? "" : " hidden"}>
+        <span>전자책</span><span class="seg-count" title="전자책 ${ebooks.length}권">${ebooks.length}</span>
+      </button>
+    </div>
 
-    ${ebooks?.length ? `
-    <div class="section-label">전자책 · GUMROAD</div>
-    <div class="ebooks">
-      ${ebooks.map((b) => `
-        <a class="card ebook" href="${esc(b.url)}" target="_blank" rel="noopener">
-          <div class="ebook-cover">
-            <img src="${esc(b.thumb)}" alt="${esc(b.title)} 표지" width="600" height="600" loading="lazy">
-            ${b.badge ? `<span class="badge">${esc(b.badge)}</span>` : ""}
-          </div>
-          <div class="ebook-body">
-            <h3 class="ebook-title">${esc(b.title)}</h3>
-            <p class="ebook-desc">${esc(b.desc)}</p>
-            <div class="ebook-foot">
-              <span class="ebook-price">${esc(b.price)}</span>
-              <span class="ebook-cta">Gumroad에서 보기 ↗</span>
+    <div class="seg-panel" id="panel-projects" role="tabpanel" aria-labelledby="tab-projects" data-panel="projects">
+      ${featured ? `
+      <div class="section-label">대표 프로젝트</div>
+      <a class="card featured wide" href="${detailHref(featured)}">
+        <div class="thumb">
+          <img src="${esc(featured.thumb || featured.cover)}" alt="${esc(featured.name)} 데모">
+          <span class="badge">DEMO</span>
+          <span class="play">${ICONS.play}</span>
+        </div>
+        <div class="body">
+          <h2>${esc(featured.name)}</h2>
+          <p class="tagline">${esc(featured.tagline)}</p>
+          <p class="summary">${esc(featured.summary)}</p>
+          ${tags(featured.tags)}
+          <span class="step-cta">자세히 보기 →</span>
+        </div>
+      </a>` : ""}
+
+      ${others.length ? `
+      <div class="section-label">다른 프로젝트</div>
+      <div class="squares">
+        ${others.map((p) => p.placeholder ? `
+          <div class="card sq placeholder" aria-hidden="true">
+            <div class="icon"></div>
+            <h3>${esc(p.name)}</h3>
+            <p>${esc(p.tagline || p.summary)}</p>
+          </div>` : `
+          <a class="card sq" href="${detailHref(p)}">
+            <div class="icon">${p.icon ? `<img src="${esc(p.icon)}" alt="">` : ""}</div>
+            <h3>${esc(p.name)}</h3>
+            <p>${esc(p.tagline)}</p>
+          </a>`).join("")}
+      </div>` : ""}
+    </div>
+
+    <div class="seg-panel" id="panel-ebooks" role="tabpanel" aria-labelledby="tab-ebooks" data-panel="ebooks" hidden>
+      ${ebooks.length ? `
+      <p class="tab-intro">Gumroad에서 바로 받아 보실 수 있는 영문 PDF 가이드예요.</p>
+      <div class="ebooks">
+        ${ebooks.map((b) => `
+          <a class="card ebook" href="${esc(b.url)}" target="_blank" rel="noopener">
+            <div class="ebook-cover">
+              <img src="${esc(b.thumb)}" alt="${esc(b.title)} 표지" width="600" height="600" loading="lazy">
+              ${b.badge ? `<span class="badge">${esc(b.badge)}</span>` : ""}
             </div>
-          </div>
-        </a>`).join("")}
-    </div>` : ""}
-
-    ${others.length ? `
-    <div class="section-label">다른 프로젝트</div>
-    <div class="squares">
-      ${others.map((p) => p.placeholder ? `
-        <div class="card sq placeholder" aria-hidden="true">
-          <div class="icon"></div>
-          <h3>${esc(p.name)}</h3>
-          <p>${esc(p.tagline || p.summary)}</p>
-        </div>` : `
-        <a class="card sq" href="${detailHref(p)}">
-          <div class="icon">${p.icon ? `<img src="${esc(p.icon)}" alt="">` : ""}</div>
-          <h3>${esc(p.name)}</h3>
-          <p>${esc(p.tagline)}</p>
-        </a>`).join("")}
-    </div>` : ""}
+            <div class="ebook-body">
+              <h3 class="ebook-title">${esc(b.title)}</h3>
+              <p class="ebook-desc">${esc(b.desc)}</p>
+              <div class="ebook-foot">
+                <span class="ebook-price">${esc(b.price)}</span>
+                <span class="ebook-cta">Gumroad에서 보기 ↗</span>
+              </div>
+            </div>
+          </a>`).join("")}
+      </div>` : `<p class="tab-intro">아직 올라온 전자책이 없어요.</p>`}
+    </div>
 
     <div class="foot">© ${new Date().getFullYear()} ${esc(profile.name)}</div>
   `;
+
+  wireHomeTabs(root);
 
   // play the demo right here: clicking the thumbnail opens a video lightbox instead of the detail page
   const v = featured?.video;
@@ -115,6 +131,48 @@ async function renderHome() {
     thumb.setAttribute("aria-label", `${featured.name} 데모 영상 재생`);
     thumb.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); openVideo(v.src, v.poster); });
   }
+}
+
+// Home segmented tabs: 프로젝트 (default) / 전자책. #ebooks opens the ebook tab directly; #projects or no hash opens projects.
+function wireHomeTabs(root) {
+  const bar = root.querySelector(".seg");
+  const tabs = [...root.querySelectorAll(".seg-btn")];
+  const panels = [...root.querySelectorAll(".seg-panel")];
+  if (!bar || !tabs.length) return;
+  const valid = new Set(tabs.map((t) => t.dataset.tab));
+  const fromHash = () => {
+    const h = decodeURIComponent(location.hash.replace(/^#/, "")).toLowerCase();
+    return valid.has(h) ? h : "projects";
+  };
+  const activate = (name, updateHash = false) => {
+    if (!valid.has(name)) name = "projects";
+    tabs.forEach((t) => {
+      const on = t.dataset.tab === name;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach((p) => { p.hidden = p.dataset.panel !== name; });
+    if (updateHash) {
+      const next = `#${name}`;
+      if (location.hash !== next) history.replaceState(null, "", `${location.pathname}${location.search}${next}`);
+    }
+  };
+  tabs.forEach((t) => t.addEventListener("click", () => activate(t.dataset.tab, true)));
+  bar.addEventListener("keydown", (e) => {
+    const i = tabs.indexOf(document.activeElement);
+    if (i < 0) return;
+    let j = null;
+    if (e.key === "ArrowRight") j = (i + 1) % tabs.length;
+    else if (e.key === "ArrowLeft") j = (i - 1 + tabs.length) % tabs.length;
+    else if (e.key === "Home") j = 0;
+    else if (e.key === "End") j = tabs.length - 1;
+    if (j == null) return;
+    e.preventDefault();
+    tabs[j].focus();
+    activate(tabs[j].dataset.tab, true);
+  });
+  window.addEventListener("hashchange", () => activate(fromHash()));
+  activate(fromHash());
 }
 
 function openVideo(src, poster) {
