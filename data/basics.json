@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-23",
   "total": 218,
   "parts": [
     {
@@ -365,10 +365,20 @@
       "date": "2026-12-21",
       "instagram": "https://www.instagram.com/reel/DhNUhpuzSmy/",
       "youtube": "FRqF493FK_I"
+    },
+    {
+      "no": 26,
+      "title": "순서 데이터",
+      "series": "RNN",
+      "part": 3,
+      "concept": "문장, 음성, 시계열처럼 등장 순서가 의미를 결정하는 데이터",
+      "date": "2026-12-23",
+      "instagram": "https://www.instagram.com/reel/DhSeNf0z5SA/",
+      "youtube": "_MflAw5OkOM"
     }
   ],
   "next": {
-    "no": 26,
-    "title": "순서 데이터"
+    "no": 27,
+    "title": "RNN"
   }
 }
