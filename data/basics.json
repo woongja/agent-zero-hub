@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-25",
   "total": 218,
   "parts": [
     {
@@ -375,10 +375,20 @@
       "date": "2026-12-23",
       "instagram": "https://www.instagram.com/reel/DhSeNf0z5SA/",
       "youtube": "_MflAw5OkOM"
+    },
+    {
+      "no": 27,
+      "title": "RNN",
+      "series": "RNN",
+      "part": 3,
+      "concept": "이전 시점의 은닉 상태를 다음 시점으로 전달하며 순차 처리",
+      "date": "2026-12-25",
+      "instagram": "https://www.instagram.com/reel/DhWjLfBpDyl/",
+      "youtube": "WjbLwFZuz_k"
     }
   ],
   "next": {
-    "no": 27,
-    "title": "RNN"
+    "no": 28,
+    "title": "BPTT"
   }
 }
