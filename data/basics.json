@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-27",
   "total": 218,
   "parts": [
     {
@@ -385,10 +385,20 @@
       "date": "2026-12-25",
       "instagram": "https://www.instagram.com/reel/DhWjLfBpDyl/",
       "youtube": "WjbLwFZuz_k"
+    },
+    {
+      "no": 28,
+      "title": "BPTT",
+      "series": "RNN",
+      "part": 3,
+      "concept": "시간축으로 펼쳐진 순환 구조에서 역전파를 수행하는 방법",
+      "date": "2026-12-27",
+      "instagram": "https://www.instagram.com/reel/DhbsurxqptE/",
+      "youtube": "qPBA_7rEAQI"
     }
   ],
   "next": {
-    "no": 28,
-    "title": "BPTT"
+    "no": 29,
+    "title": "기울기 소실 (Vanishing Gradient)"
   }
 }
