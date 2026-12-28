@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "total": 218,
   "parts": [
     {
@@ -395,10 +395,20 @@
       "date": "2026-12-27",
       "instagram": "https://www.instagram.com/reel/DhbsurxqptE/",
       "youtube": "qPBA_7rEAQI"
+    },
+    {
+      "no": 29,
+      "title": "기울기 소실",
+      "series": "RNN",
+      "part": 3,
+      "concept": "긴 시퀀스에서 과거 정보에 대한 학습 신호가 약해지는 문제",
+      "date": "2026-12-28",
+      "instagram": "https://www.instagram.com/reel/DhfWMKjBsPL/",
+      "youtube": "7q-ZBhcTixE"
     }
   ],
   "next": {
-    "no": 29,
-    "title": "기울기 소실 (Vanishing Gradient)"
+    "no": 30,
+    "title": "LSTM"
   }
 }
